@@ -1,10 +1,23 @@
 {
-  "name": "STOOGES DIECAST ORDER MANAGER",
-  "short_name": "STOOGES ORDER",
+  "name": "STOOGES DIECAST ORDER MANAGER V1.0.3",
+  "short_name": "STOOGES",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#080d19",
   "theme_color": "#080d19",
-  "icons": [{"src":"assets/stooges-logo.png","sizes":"any","type":"image/png","purpose":"any"}]
+  "icons": [
+    {
+      "src": "assets/stooges-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/stooges-app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
 }
