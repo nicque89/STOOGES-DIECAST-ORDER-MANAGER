@@ -1,0 +1,42 @@
+STOOGES DIECAST ORDER MANAGER — V1.1.3 PATCH
+============================================
+
+Changed files only. Apply over the existing V1.1.2 installation.
+
+CHANGES
+- PARTNER ALLOCATION
+  - Fixed EDIT QTY for items that do not yet have an allocation record. Previously,
+    editing a temporary zero-value object could log a save without updating db.allocations.
+  - Creates or updates the actual allocation record before logging success.
+  - Blank quantity fields are now truly blank by default.
+  - Empty partner quantities are stored as null and displayed as an em dash; they are
+    treated as zero only for arithmetic. At least one quantity must be entered to save.
+  - Activity is logged only after validation and the in-memory record update succeeds.
+
+- CUSTOMER ORDERS
+  - Rebuilt the order form to support multiple items in one order.
+  - Each item has its own quantity, unit selling price and percentage discount.
+  - Each line subtotal, grand total and balance update automatically.
+  - Added VIEW, EDIT and REMOVE actions to each order card.
+  - Existing legacy single-item customer orders remain readable and can be edited;
+    editing converts them into the new multi-line format without deleting the order.
+  - Payment Tracker, Personal Sales Report and Invoice Generator totals now read
+    both legacy and multi-item order formats.
+
+- UI / VERSION
+  - Removed the large repeated Cloud Sync Beta information notice from the app page.
+  - Kept the live cloud status indicator and updated version labels to V1.1.3,
+    including the secure login screen and footer.
+  - Added compact responsive styling for multi-item customer order forms and cards.
+
+DATABASE / DATA SAFETY
+- No SQL migration is included or required for this frontend snapshot format.
+- No Supabase table is dropped, reset or overwritten by this patch.
+- Existing app_state snapshots and stored customer order records are retained.
+- Customer order multi-item records are saved in the existing customerOrders JSONB
+  snapshot payload. This remains the current cloud snapshot beta architecture.
+
+TEST NOTES
+- JavaScript syntax and ZIP integrity checked.
+- Live Supabase and cross-device end-to-end tests must still be performed by the user
+  after uploading the changed files to GitHub.
