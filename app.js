@@ -1,11 +1,72 @@
-/* STOOGES DIECAST ORDER MANAGER V1.0.7 — Supabase Auth Foundation */
+/* STOOGES DIECAST ORDER MANAGER V1.0.8 — Supabase Cloud Sync Beta */
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const menus={OVERVIEW:['DASHBOARD','ACTION REQUIRED','COMING SOON RELEASE'],'PREORDER BATCH':['BATCH LIST','CREATE NEW BATCH','ITEM LISTING','BATCH SUMMARY'],'PARTNER ALLOCATION':['PARTNER ALLOCATION','SUPPLIER SUBMISSION','ORDER SUMMARY'],'MASTER INVOICE':['SUPPLIER INVOICES','PARTNER INVOICES','PAYMENT RECORDS'],'RECONCILIATION':['ORDER VS INVOICE','INVOICE VS RECEIVING','HISTORY'],'SHIPMENT & RECEIVING':['SHIPMENT & TRACKING','RECEIVING CHECKLIST'],'ORDER HISTORY':['ORDER SEARCH','ORDER DETAILS'],'REPORTS':['PERFORMANCE OVERVIEW','PARTNER PERFORMANCE','BATCH & SUPPLIER REPORT','FINANCIAL SUMMARY'],'SETTINGS':['SUPPLIER MANAGEMENT','BRAND MANAGEMENT','ITEM MANAGEMENT','GENERAL SETTINGS'],'PERSONAL WORKSPACE':['CUSTOMER DATABASE','CUSTOMER ORDERS','CUSTOMER ORDER SEARCH','INVOICE GENERATOR','PAYMENT TRACKER','PERSONAL SALES REPORT']};
 const seed={suppliers:[],brands:[],batches:[],items:[],allocations:[],supplierInvoices:[],partnerInvoices:[],shipments:[],receivings:[],customers:[],customerOrders:[],activity:[],theme:'dark'};
 let db=structuredClone(seed),menu='OVERVIEW',sub='DASHBOARD',selectedBatch='b1';
 const id=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random());
-function persist(){try{localStorage.setItem('stooges-v107-backup',JSON.stringify(db));}catch(e){} if(window.indexedDB){const req=indexedDB.open('StoogesOrderManagerV107',1);req.onupgradeneeded=()=>req.result.createObjectStore('state');req.onsuccess=()=>{const tx=req.result.transaction('state','readwrite');tx.objectStore('state').put(db,'main');tx.oncomplete=()=>req.result.close()}}}
-function load(){return new Promise(resolve=>{try{const r=indexedDB.open('StoogesOrderManagerV107',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>{const q=r.result.transaction('state').objectStore('state').get('main');q.onsuccess=()=>{if(q.result)db=q.result;else {const old=localStorage.getItem('stooges-v107-backup');if(old)try{db=JSON.parse(old)}catch(e){}}r.result.close();resolve()};q.onerror=()=>resolve()};r.onerror=()=>resolve()}catch(e){resolve()}})}
+let cloudReady=false, cloudTimer=null, cloudBusy=false, workspaceId=null, partnerCode=null, cloudLastError='', cloudChannel=null;
+const SHARED_KEYS=['suppliers','brands','batches','items','allocations','supplierInvoices','partnerInvoices','shipments','receivings'];
+const PERSONAL_KEYS=['customers','customerOrders','activity','theme'];
+function persist(){
+  try{localStorage.setItem('stooges-v108-backup',JSON.stringify(db));}catch(e){}
+  if(window.indexedDB){const req=indexedDB.open('StoogesOrderManagerV108',1);req.onupgradeneeded=()=>req.result.createObjectStore('state');req.onsuccess=()=>{const tx=req.result.transaction('state','readwrite');tx.objectStore('state').put(db,'main');tx.oncomplete=()=>req.result.close()}}
+  if(cloudReady && supabaseClient && workspaceId && partnerCode){clearTimeout(cloudTimer);setCloudStatus('SAVING…');cloudTimer=setTimeout(()=>syncCloud(),500);}
+}
+function load(){return new Promise(resolve=>{try{const r=indexedDB.open('StoogesOrderManagerV108',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>{const q=r.result.transaction('state').objectStore('state').get('main');q.onsuccess=()=>{if(q.result)db=q.result;else {const old=localStorage.getItem('stooges-v108-backup');if(old)try{db=JSON.parse(old)}catch(e){}}r.result.close();resolve()};q.onerror=()=>resolve()};r.onerror=()=>resolve()}catch(e){resolve()}})}
+function setCloudStatus(t,isError=false){const el=$('#cloudStatus');if(el){el.textContent=t;el.classList.toggle('cloud-error',!!isError)}}
+function pickKeys(keys){const o={};keys.forEach(k=>o[k]=db[k]);return o}
+async function syncCloud(){
+  if(cloudBusy||!cloudReady||!workspaceId||!partnerCode)return;
+  cloudBusy=true;
+  try{
+    const rows=[
+      {workspace_id:workspaceId,scope:'SHARED',partner_code:'SHARED',payload:pickKeys(SHARED_KEYS),updated_by:signedInUser.id},
+      {workspace_id:workspaceId,scope:'PERSONAL',partner_code:partnerCode,payload:pickKeys(PERSONAL_KEYS),updated_by:signedInUser.id}
+    ];
+    for(const row of rows){
+      const {error}=await supabaseClient.from('app_state').upsert(row,{onConflict:'workspace_id,scope,partner_code'});
+      if(error)throw error;
+    }
+    cloudLastError='';setCloudStatus('CLOUD SYNCED');
+  }catch(e){cloudLastError=e.message||String(e);setCloudStatus('SYNC ERROR · '+cloudLastError,true);console.error('STOOGES cloud sync failed',e)}
+  finally{cloudBusy=false}
+}
+
+function applyRemoteRow(row){
+  if(!row?.payload)return;
+  if(row.scope==='SHARED')Object.assign(db,row.payload);
+  if(row.scope==='PERSONAL'&&row.partner_code===partnerCode)Object.assign(db,row.payload);
+  try{localStorage.setItem('stooges-v108-backup',JSON.stringify(db));}catch(e){}
+  renderHome();if($('#module')?.classList.contains('active'))render();
+  setCloudStatus('CLOUD UPDATED');
+}
+function subscribeCloud(){
+  if(cloudChannel)supabaseClient.removeChannel(cloudChannel);
+  cloudChannel=supabaseClient.channel('stooges-state-'+workspaceId+'-'+partnerCode)
+    .on('postgres_changes',{event:'*',schema:'public',table:'app_state',filter:'workspace_id=eq.'+workspaceId},payload=>{
+      if(payload.eventType==='DELETE')return;
+      const row=payload.new;
+      if(row.scope==='SHARED'||(row.scope==='PERSONAL'&&row.partner_code===partnerCode))applyRemoteRow(row);
+    }).subscribe();
+}
+
+async function pullCloudState(){
+  const {data,error}=await supabaseClient.from('app_state').select('scope,partner_code,payload').eq('workspace_id',workspaceId);
+  if(error)throw error;
+  const shared=data?.find(x=>x.scope==='SHARED'&&x.partner_code==='SHARED');
+  const personal=data?.find(x=>x.scope==='PERSONAL'&&x.partner_code===partnerCode);
+  if(shared?.payload)Object.assign(db,shared.payload);
+  if(personal?.payload)Object.assign(db,personal.payload);
+  cloudReady=true;persist();subscribeCloud();setCloudStatus('CLOUD SYNC READY');
+}
+async function establishWorkspace(user){
+  const {data:members,error}=await supabaseClient.from('workspace_members').select('workspace_id,partner_code,role').eq('user_id',user.id);
+  if(error)throw error;
+  if(!members?.length)throw new Error('No workspace membership found for this account.');
+  const own=members[0];workspaceId=own.workspace_id;partnerCode=String(own.partner_code||'NICK').toUpperCase();
+  if(!['NICK','SCUBY','NEL'].includes(partnerCode))throw new Error('Unsupported partner code: '+partnerCode);
+  return {workspaceId,partnerCode,role:own.role};
+}
 function log(action,detail){db.activity.unshift({id:id(),date:new Date().toISOString(),action,detail});db.activity=db.activity.slice(0,300);persist()}
 function supplierName(sid){return db.suppliers.find(x=>x.id===sid)?.name||'NOT LINKED'}
 function batchItems(bid){return db.items.filter(x=>x.batchId===bid)}
@@ -96,14 +157,16 @@ const SUPABASE_URL='https://ehkdnmgdazdtnvicrvko.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_NzJGgsVa9TgwH4IKXFX00w_ErTsuiV2';
 let supabaseClient=null, signedInUser=null;
 function authMessage(message,isError=false){const el=$('#authMessage');if(el){el.textContent=message;el.className=isError?'auth-message error':'auth-message';}}
-function showApp(user,workspaceLabel){
+async function showApp(user,workspaceLabel){
   signedInUser=user;
   $('#authGate').hidden=true;
   $('.app-shell').hidden=false;
   $('#accountEmail').textContent=user.email||'SIGNED IN';
-  $('#workspaceStatus').textContent=workspaceLabel||'SUPABASE AUTHENTICATED';
-  applyTheme();renderHome();
-  load().then(()=>{applyTheme();renderHome()});
+  if($('#workspaceStatus'))$('#workspaceStatus').textContent=workspaceLabel||'STOOGES WORKSPACE';
+  applyTheme();renderHome();setCloudStatus('CONNECTING…');
+  await load();
+  try{await establishWorkspace(user);await pullCloudState();applyTheme();renderHome();render();}
+  catch(e){cloudReady=false;setCloudStatus('SETUP REQUIRED · '+(e.message||'Cloud unavailable'),true);console.error(e);alert('Cloud sync belum aktif. Jalankan fail SQL V1.0.8 terlebih dahulu.\n\n'+(e.message||''));}
 }
 async function initSupabaseAuth(){
   if(!window.supabase?.createClient){authMessage('Supabase library could not load. Check internet connection and refresh.',true);return;}
@@ -113,9 +176,8 @@ async function initSupabaseAuth(){
   const {data:{session}}=await supabaseClient.auth.getSession();
   if(session){
     const {data:workspaces,error}=await supabaseClient.from('workspaces').select('*');
-    if(error){showApp(session.user,'AUTHENTICATED · WORKSPACE CHECK NEEDS REVIEW');authMessage('Login berjaya, tetapi workspace belum dapat dibaca: '+error.message,true);return;}
-    const label=workspaces?.[0]?.name||'STOOGES WORKSPACE';
-    showApp(session.user,label);
+    if(error){authMessage('Workspace check failed: '+error.message,true);return;}
+    await showApp(session.user,workspaces?.[0]?.name||'STOOGES WORKSPACE');
   }
 }
 $('#loginForm')?.addEventListener('submit',async e=>{
@@ -128,13 +190,13 @@ $('#loginForm')?.addEventListener('submit',async e=>{
     const {data:workspaces,error:workspaceError}=await supabaseClient.from('workspaces').select('*');
     if(workspaceError)throw workspaceError;
     if(!workspaces?.length)throw new Error('Login berjaya tetapi tiada workspace yang boleh diakses untuk akaun ini.');
-    showApp(data.user,workspaces[0].name||'STOOGES WORKSPACE');
+    await showApp(data.user,workspaces[0].name||'STOOGES WORKSPACE');
   }catch(err){authMessage(err.message||'Login failed.',true);}
   finally{btn.disabled=false;btn.textContent='LOGIN';}
 });
 $('#signOutBtn')?.addEventListener('click',async()=>{
   if(supabaseClient)await supabaseClient.auth.signOut();
-  signedInUser=null;$('.app-shell').hidden=true;$('#authGate').hidden=false;
+  signedInUser=null;cloudReady=false;workspaceId=null;partnerCode=null;if(cloudChannel){await supabaseClient.removeChannel(cloudChannel);cloudChannel=null;}$('.app-shell').hidden=true;$('#authGate').hidden=false;
   $('#loginPassword').value='';authMessage('You have signed out.');
 });
 function start(){applyTheme();renderHome();window.addEventListener('beforeunload',persist);initSupabaseAuth()}
