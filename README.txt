@@ -1,26 +1,44 @@
-STOOGES DIECAST ORDER MANAGER – V1.0.4
+STOOGES DIECAST ORDER MANAGER – V1.0.5
 
 STATUS: FRONT-END PREVIEW ONLY
 
-V1.0.4 includes:
-- Main Menu 03 renamed to PARTNER ALLOCATION with PARTNER ALLOCATION, SUPPLIER SUBMISSION and ORDER SUMMARY subcolumns.
-- Item allocation entry for Nick, Nel and Scuby, with automatic totals.
-- Supplier-facing consolidated output that excludes partner breakdown.
-- Copy supplier order and internal breakdown actions, plus session-only submission history.
-- Main Menu 10 PERSONAL WORKSPACE, standalone, with customer database, customer orders, customer search, invoice preview, payment tracker and personal sales report.
-- Product image lookup workflow: opens Google Images using item code/brand/name; user pastes a direct image URL and confirms it. If no usable link exists, temporary local image upload is available as a fallback.
-- Product image thumbnails and read-only item details in Item Listing and Quick Search.
-- Search results no longer open the item edit form by default.
+V1.0.5 changes built from V1.0.4 baseline:
+- Item Details VIEW now follows the confirmed field order:
+  1. SUPPLIER
+  2. BATCH LABEL
+  3. PO OPENED
+  4. BATCH NAME
+  5. BRAND
+  6. ITEM CODE
+  7. ITEM NAME
+  8. PACKAGING
+  9. RRP
+  10. DISCOUNT / MARGIN
+  11. COST
+  12. PO DEADLINE
+  13. ETA
+- Item Details shows ETA as one formatted value, not a separate ETA TYPE field.
+- Item Listing shows linked batch name, PO opened and PO deadline columns, plus VIEW and EDIT actions.
+- Existing four Kaido House sample item records carry labels A-D for their batch submission reference. Labels are batch-scoped and are not global product identifiers.
+- Supplier Submission groups output by batch and uses the batch-scoped label.
+- ETA date range values are retained on edit and update, with TBA and DELAYED options.
+- Long item names and detail values support multiline wrapping.
+- Existing Personal Workspace and Partner Allocation preview modules are retained.
 
-IMPORTANT LIMITATIONS:
-- This is still a front-end preview. There is no Supabase connection, real authentication, shared database, cloud storage, or database-level Row Level Security.
-- Personal Workspace privacy is a UI/demo concept only in this build. Do not enter real customer personal data. True privacy requires Supabase Auth + RLS before go-live.
-- Allocation, customer orders, image links/uploads, supplier submissions and revisions are session-only and are not guaranteed to persist after refresh or across devices.
-- The image lookup launches Google Images; it does not scrape Google results automatically. The user must choose and confirm a valid direct image URL. This avoids pretending an external search API is connected.
-- PDF invoice export and live payment integrations are not connected.
-- WhatsApp Order Import has been removed from the roadmap; partner quantities are entered manually while checking WhatsApp conversations.
+DATA NOTES:
+- The four Kaido House item codes/names, RRP RM80, 20% discount and RM64 calculated cost are retained as supplied sample records.
+- Batch context shown on these sample items is KAIDO HOUSE (27/12), PO OPENED 27/12/2026 and PO DEADLINE 28/12/2026. Supplier is deliberately shown as NOT LINKED because a verified supplier-to-batch mapping was not available in the build source. Confirm/assign the supplier before treating the batch data as complete.
+- These are preview records, not live business records.
 
-UPLOAD TO GITHUB PAGES:
+NOT INCLUDED / LIMITATIONS:
+- No Supabase connection, authentication, shared database, cloud storage or database-level Row Level Security.
+- Partner allocations, customer orders, submissions and images remain session/demo preview data.
+- Supplier Invoice manual entry, partner invoice allocation, invoice-vs-partner reconciliation and add-on detection are still pending implementation; this build does not claim those workflows are operational.
+- Smart autocomplete is currently native datalist-based for selected fields, not a fully unified autocomplete component across all modules.
+- Google Images lookup is a manual search-and-confirm flow, not automatic API image matching.
+- No WhatsApp Order Import.
+
+GITHUB PAGES:
 Repository upload: https://github.com/nicque89/STOOGES-DIECAST-ORDER-MANAGER/upload/main
 Live app: https://nicque89.github.io/STOOGES-DIECAST-ORDER-MANAGER/
 Replace the existing root files and assets with the files in this ZIP.
