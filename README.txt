@@ -1,4 +1,4 @@
-STOOGES DIECAST ORDER MANAGER — V1.0.8
+STOOGES DIECAST ORDER MANAGER — V1.0.9
 SUPABASE CLOUD SYNC BETA
 
 BASELINE
@@ -57,5 +57,8 @@ LIVE APP
 https://nicque89.github.io/STOOGES-DIECAST-ORDER-MANAGER/
 
 DEPLOYMENT
-Extract this ZIP and upload the CONTENTS of the STOOGES_DIECAST_ORDER_MANAGER_V1.0.8
+Extract this ZIP and upload the CONTENTS of the STOOGES_DIECAST_ORDER_MANAGER_V1.0.9
 folder to the repository root. Keep assets/ at repository root.
+
+
+V1.0.9 UI FIXES: desktop navigation button is visible; responsive header/logo layout improved; recent activity is a simple list with action, detail, user and timestamp; item numeric fields start blank; ETA is explicitly editable text; preorder item EDIT button stays inside its row. Supabase schema and snapshot sync are unchanged. COST auto-calculation formula is not changed pending confirmation whether Discount/Margin means discount from RRP or markup.
