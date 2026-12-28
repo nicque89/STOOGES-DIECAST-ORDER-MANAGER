@@ -1,0 +1,21 @@
+STOOGES DIECAST ORDER MANAGER — V1.1.3A
+ETA MONTH PICKER & SAVE FIX
+
+Fixes:
+- Replaces unsupported/inconsistent native HTML month inputs with an in-app month selector that works on iPhone Safari/PWA and desktop browsers.
+- SINGLE MONTH: select a month and year from the month grid.
+- DATE RANGE: select FROM first; TO is constrained to the same month or a later month.
+- Changing FROM clears an earlier TO value to prevent invalid ranges.
+- ETA type is required and missing month selections show a clear validation message.
+- Selected month values are saved in the existing ETA fields (etaMonth, etaFrom, etaTo); existing records and Supabase schema remain compatible.
+- Updates login/header/footer version label to V1.1.3A.
+
+No SQL migration. No database reset. Existing Supabase app_state records are not intentionally changed by this patch.
+
+Upload changed files to the repository root, replacing existing files:
+index.html
+app.js
+styles.css
+manifest.webmanifest
+
+CHANGELOG_V1.1.3A.txt is informational.
