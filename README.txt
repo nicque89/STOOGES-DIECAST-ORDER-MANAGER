@@ -1,28 +1,26 @@
-STOOGES DIECAST ORDER MANAGER — V1.0.3
+STOOGES DIECAST ORDER MANAGER – V1.0.4
 
-PACKAGE CONTENTS
-- index.html: responsive dashboard and module shell
-- styles.css: responsive themes, compact phone cards, form and modal styles
-- app.js: navigation, sample catalogue search, item add/edit preview, supplier list preview, batch naming automation
-- assets/stooges-logo.png: transparent-background header logo
-- manifest.webmanifest: PWA install metadata
+STATUS: FRONT-END PREVIEW ONLY
 
-V1.0.3 CHANGES
-- Removed the white canvas surrounding the header logo; the logo background is transparent and displayed on a theme-aware navy panel in both Light and Dark Mode.
-- Moved the version indicator into the header; removed version text from footer.
-- Added global compact card/list layouts for data tables on phone-sized screens; desktop/tablet retain tables.
-- Added tap-to-view record detail previews for table/list records.
-- Quick Item Search and module item search now search the sample item catalogue by code, name and brand, and open the item form/details.
-- Item Listing supports adding and editing items through the same Add Preorder Item form. Existing item fields are prefilled and the button changes to UPDATE ITEM in edit mode.
-- Added compact packaging checkboxes under Item Name: BOX, BLISTER, SET ONLY, CASE ONLY.
-- Cost recalculates live from RRP and Discount/Margin and remains locked.
-- Create New Batch now asks for Pre-Order Open Date, Supplier, Brand and PO Closing/Deadline. Batch Name is generated as BRAND (DD/MM).
-- Supplier Management sample list supports add, edit and archive within the current browser session.
-- Added touch-action: manipulation to reduce unwanted double-tap zoom on controls.
-- Sample records are more coherent and cross-referenced across the preview modules.
+V1.0.4 includes:
+- Main Menu 03 renamed to PARTNER ALLOCATION with PARTNER ALLOCATION, SUPPLIER SUBMISSION and ORDER SUMMARY subcolumns.
+- Item allocation entry for Nick, Nel and Scuby, with automatic totals.
+- Supplier-facing consolidated output that excludes partner breakdown.
+- Copy supplier order and internal breakdown actions, plus session-only submission history.
+- Main Menu 10 PERSONAL WORKSPACE, standalone, with customer database, customer orders, customer search, invoice preview, payment tracker and personal sales report.
+- Product image lookup workflow: opens Google Images using item code/brand/name; user pastes a direct image URL and confirms it. If no usable link exists, temporary local image upload is available as a fallback.
+- Product image thumbnails and read-only item details in Item Listing and Quick Search.
+- Search results no longer open the item edit form by default.
 
-IMPORTANT LIMITATIONS
-This remains a FRONT-END PREVIEW. Changes to items, suppliers and batches exist only in the current page session and are not saved to a shared database. Login, Supabase/cloud database, multi-device synchronization, persistent create/edit operations, cloud image storage, real invoice/payment/receiving workflows and production security are not connected. Sample data is illustrative and must not be treated as business records. The PWA manifest still references the wide logo file; a dedicated square home-screen icon is a remaining refinement.
+IMPORTANT LIMITATIONS:
+- This is still a front-end preview. There is no Supabase connection, real authentication, shared database, cloud storage, or database-level Row Level Security.
+- Personal Workspace privacy is a UI/demo concept only in this build. Do not enter real customer personal data. True privacy requires Supabase Auth + RLS before go-live.
+- Allocation, customer orders, image links/uploads, supplier submissions and revisions are session-only and are not guaranteed to persist after refresh or across devices.
+- The image lookup launches Google Images; it does not scrape Google results automatically. The user must choose and confirm a valid direct image URL. This avoids pretending an external search API is connected.
+- PDF invoice export and live payment integrations are not connected.
+- WhatsApp Order Import has been removed from the roadmap; partner quantities are entered manually while checking WhatsApp conversations.
 
-DEPLOY
-Upload/replace the package files in the GitHub repository root, including the assets/ folder. Keep the logo at assets/stooges-logo.png. GitHub Pages should use branch main and folder /(root).
+UPLOAD TO GITHUB PAGES:
+Repository upload: https://github.com/nicque89/STOOGES-DIECAST-ORDER-MANAGER/upload/main
+Live app: https://nicque89.github.io/STOOGES-DIECAST-ORDER-MANAGER/
+Replace the existing root files and assets with the files in this ZIP.
