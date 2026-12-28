@@ -1,4 +1,4 @@
-STOOGES DIECAST ORDER MANAGER — V1.0.1 FIX BUILD
+STOOGES DIECAST ORDER MANAGER — V1.0.2 FIX BUILD
 
 PACKAGE CONTENTS
 - index.html: responsive dashboard and module shell
@@ -7,7 +7,7 @@ PACKAGE CONTENTS
 - assets/stooges-logo.png: supplied STOOGES logo, shown on a light rectangular header panel
 - manifest.webmanifest: install metadata
 
-V1.0.1 FIXES
+V1.0.2 FIXES
 - Batch name / number is optional.
 - Create New Batch includes an Add Item dialog; multiple items can be added to one batch preview.
 - Item code and item name are converted to uppercase in the Add Item flow and sample item views.

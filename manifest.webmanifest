@@ -1,1 +1,10 @@
-{"name":"STOOGES DIECAST ORDER MANAGER","short_name":"STOOGES ORDER","start_url":"./index.html","display":"standalone","background_color":"#080d19","theme_color":"#080d19","icons":[]}
+{
+  "name": "STOOGES DIECAST ORDER MANAGER",
+  "short_name": "STOOGES ORDER",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d19",
+  "theme_color": "#080d19",
+  "icons": [{"src":"assets/stooges-logo.png","sizes":"any","type":"image/png","purpose":"any"}]
+}
