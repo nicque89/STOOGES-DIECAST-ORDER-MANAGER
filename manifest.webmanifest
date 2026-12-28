@@ -1,6 +1,6 @@
 {
-  "name": "STOOGES DIECAST ORDER MANAGER V1.1.0",
-  "short_name": "STOOGES V1.1.0",
+  "name": "STOOGES DIECAST ORDER MANAGER",
+  "short_name": "STOOGES",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -19,5 +19,6 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "description": "STOOGES DIECAST ORDER MANAGER V1.1.1"
 }

@@ -1,0 +1,34 @@
+STOOGES DIECAST ORDER MANAGER — V1.1.1
+Consolidated responsive UI and navigation update
+
+CHANGED FILES IN THIS PATCH
+- index.html
+  Restores a clear dashboard landing page with the four clickable summary cards,
+  a Main Menu grid, Recent Activity section, and V1.1.1 version labels.
+- app.js
+  Adds active-batch filtering and routes the Active Batches card to that filtered
+  list; routes Invoice Outstanding to unpaid supplier invoices; keeps Total Order
+  Qty linked to Partner Allocation; adds single-month and date-range ETA selection,
+  month-based ETA state labels, compact batch cards and batch details, compact
+  10-row Recent Activity, Activity History filters and 20-row pagination, and
+  current partner attribution for new activity records.
+- styles.css
+  Adds compact responsive layouts for dashboard menu cards, activity rows, batch
+  list cards, action buttons, batch item details, ETA month controls and iOS touch.
+- manifest.webmanifest
+  Updates the app description to V1.1.1.
+
+NOT INCLUDED
+- assets/ (unchanged)
+- SUPABASE_V1.0.8_SETUP.sql (unchanged; no database migration required)
+- README.txt (unchanged)
+
+NOTES
+- ETA uses month/year selection: SINGLE MONTH or DATE RANGE.
+- Existing legacy ETA dates are displayed as a single-month ETA when edited.
+- OVERDUE is calculated after the selected month or range ends. RECEIVED is shown
+  only when the item record has a received flag or RECEIVED status; receiving-to-
+  item linkage is not newly introduced by this UI patch.
+- Product image upload continues to use the existing private Supabase Storage
+  bucket integration from V1.1.0; this patch does not change Storage policies.
+- Cloud sync remains the V1.0.8 JSONB snapshot beta with last-write-wins behavior.
