@@ -143,3 +143,34 @@ textarea{min-height:88px;line-height:1.45;white-space:pre-wrap;overflow-wrap:any
 /* iOS: suppress accidental double-tap zoom while retaining pinch zoom and panning */
 html,body{touch-action:pan-x pan-y pinch-zoom}
 button,a,input,select,textarea,[role=button]{touch-action:manipulation}
+
+
+/* V1.1.2 targeted responsive fixes */
+.login-version{margin-top:18px;padding-top:12px;border-top:1px solid var(--line,#29364d);font-size:12px;font-weight:800;letter-spacing:.12em;color:#e7c66f;text-align:center}
+.quick-result{display:flex;flex-direction:column;align-items:flex-start;gap:5px;width:100%;padding:13px 15px;margin-top:8px;border:1px solid var(--line,#29364d);border-radius:12px;background:var(--panel,#0b1424);color:inherit;text-align:left;cursor:pointer;white-space:normal}
+.quick-result b{color:#e7c66f}
+.quick-result span,.quick-result small{white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.batch-list-title,.batch-list-meta,.batch-item-copy,.batch-item-copy strong,.batch-item-copy small,.home-batch-row{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.batch-list-title h3{font-size:clamp(1.15rem,3vw,1.55rem);line-height:1.2;overflow-wrap:anywhere}
+.batch-list-meta{line-height:1.45}
+.batch-item-copy strong{display:block;line-height:1.3;overflow-wrap:anywhere}
+.batch-item-row{min-width:0}
+.batch-item-copy{flex:1 1 0}
+.eta-range{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:10px}
+.eta-date-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.eta-date-field>span{font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--muted,#9aa8bd)}
+.eta-date-field input{width:100%;min-width:0}
+.eta-to-label{align-self:end;padding-bottom:16px;font-weight:900;color:#e7c66f}
+.batch-list-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.batch-list-actions button{min-width:0;padding-inline:8px;white-space:normal}
+.batch-list-card{min-width:0}
+@media(max-width:600px){
+ .eta-range{gap:6px}
+ .eta-to-label{display:none}
+ .eta-date-field>span{font-size:.65rem}
+ .batch-list-actions{gap:6px}
+ .batch-list-actions button{font-size:.72rem;padding:10px 5px}
+ .batch-list-title{align-items:flex-start;gap:8px}
+ .batch-list-title .po-state{flex:0 0 auto;white-space:nowrap}
+ .batch-item-copy strong{font-size:1rem}
+}

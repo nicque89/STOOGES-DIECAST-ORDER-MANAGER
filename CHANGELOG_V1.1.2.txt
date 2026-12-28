@@ -1,0 +1,36 @@
+STOOGES DIECAST ORDER MANAGER — V1.1.2 PATCH
+=============================================
+
+This is a changed-files-only patch for the V1.1.1 installation.
+
+Files included:
+- index.html
+  - Updated title, header, footer and login-screen version labels to V1.1.2.
+  - Added visible application version on Secure Partner Login.
+- app.js
+  - Implemented Quick Item Search against the loaded shared item masterlist
+    by item code, item name and brand; supports Search button and Enter key.
+  - Search results open the matching batch and scroll to the selected item.
+  - Fixed return navigation so returning from the legacy OVERVIEW route lands
+    on the original homepage Dashboard instead of the duplicate Overview page.
+  - Uses Malaysia local date (Asia/Kuala_Lumpur) for PO deadline status.
+  - Removed the redundant second OPEN/CLOSED badge from Batch List.
+  - Keeps a single PO OPEN / PO CLOSED status derived from the PO dates.
+  - ETA DATE RANGE now constrains the TO month to be on or after FROM.
+  - If FROM moves later than the selected TO, TO is moved forward to FROM.
+  - Added item-row identifiers for search-result navigation.
+- styles.css
+  - Added responsive multiline wrapping for long item and batch text.
+  - Improved ETA range field layout, especially on iPhone.
+  - Added compact Quick Item Search result styling.
+  - Added login version label styling.
+
+No SQL migration is included. No assets are included because they were not changed.
+No Supabase data is deleted or reset.
+
+IMPORTANT:
+This patch assumes V1.1.1 is already installed. Upload the included files to the
+repository root and commit. Test Quick Item Search, module Back navigation,
+PO deadline status, ETA range validation, and multiline layout on desktop and iPhone.
+JavaScript syntax and ZIP integrity were checked; this is not a claim that live
+device/browser end-to-end testing has been completed.
