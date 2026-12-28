@@ -1,0 +1,19 @@
+STOOGES DIECAST ORDER MANAGER V1.1.4
+SUPPLIER INVOICE FORM FIX
+
+Changed files in this patch:
+- index.html
+- app.js
+- styles.css
+
+Changes:
+- Removed the mandatory BATCH field from supplier invoice creation/editing.
+- Item field starts blank and supports keyword search by item code or item name using suggestions.
+- Added multiple invoice item rows with ADD MORE ITEMS and per-line quantity/unit cost.
+- Added remove-line action while retaining at least one line.
+- Shipping remains one charge per supplier invoice.
+- Invoice total is calculated from all item lines plus shipping.
+- Each line stores its item's batch reference for batch-level reconciliation.
+- Updated visible application version to V1.1.4.
+
+No Supabase SQL migration is included or required. Existing app_state JSON snapshot format is retained.
