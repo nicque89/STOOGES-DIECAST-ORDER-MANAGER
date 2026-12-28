@@ -1,0 +1,8 @@
+STOOGES DIECAST ORDER MANAGER V1.1.3B
+
+- Renamed dashboard PREORDER PIPELINE to LATEST 5 PRE-ORDERS.
+- Shows the five most recently added non-archived preorder batches.
+- Each entry retains item count and PO OPEN / PO CLOSED status.
+- VIEW ALL count now reflects all non-archived preorder batches.
+- Version labels updated to V1.1.3B.
+- No Supabase SQL migration required.
