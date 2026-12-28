@@ -1,0 +1,20 @@
+STOOGES DIECAST ORDER MANAGER — V1.1.5 PATCH
+
+This is an app-only patch based on V1.1.4. It does not require a new Supabase SQL migration. Existing Supabase app_state records are preserved.
+
+FIXES INCLUDED
+- Packaging is a controlled dropdown: BOX, BLISTER, CARD, LOOSE.
+- Product images in PO item cards use a consistent capped height and contain-fit sizing.
+- Batch list and latest five pre-orders are automatically sorted newest opening date first.
+- Batch dates display DD/MM/YYYY. PO OPEN/CLOSED remains calculated from current Malaysia date and deadline.
+- Dashboard and report allocation totals safely handle blank/null quantities.
+- Allocation quantity inputs start blank; selected item shows its master unit cost automatically.
+- Quick item search results use readable separate lines/cards and open the correct item details.
+- Customer orders support multiple items, a separate order-level discount in RM, amount paid, live subtotal/total/balance, and View/Edit/Remove actions.
+- Partner invoices are grouped by Nick, Scuby and Nel, with each saved invoice visible under its partner.
+- Responsive workspace menu and form/image layouts improved for phone and PC.
+
+IMPORTANT
+- Upload the four app files (index.html, app.js, styles.css, CHANGELOG_V1.1.5.txt) to the repository root, replacing the existing app files. Keep the existing assets folder and Supabase configuration.
+- No SQL reset or database deletion is required.
+- This remains the V1.1.x JSONB cloud snapshot beta. Test cross-device sync and review records before entering live financial transactions.
