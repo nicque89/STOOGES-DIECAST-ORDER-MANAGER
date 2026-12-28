@@ -1,4 +1,4 @@
-STOOGES DIECAST ORDER MANAGER — V1.0.9
+STOOGES DIECAST ORDER MANAGER — V1.1.0
 SUPABASE CLOUD SYNC BETA
 
 BASELINE
@@ -57,8 +57,19 @@ LIVE APP
 https://nicque89.github.io/STOOGES-DIECAST-ORDER-MANAGER/
 
 DEPLOYMENT
-Extract this ZIP and upload the CONTENTS of the STOOGES_DIECAST_ORDER_MANAGER_V1.0.9
+Extract this ZIP and upload the CONTENTS of the STOOGES_DIECAST_ORDER_MANAGER_V1.1.0
 folder to the repository root. Keep assets/ at repository root.
 
 
-V1.0.9 UI FIXES: desktop navigation button is visible; responsive header/logo layout improved; recent activity is a simple list with action, detail, user and timestamp; item numeric fields start blank; ETA is explicitly editable text; preorder item EDIT button stays inside its row. Supabase schema and snapshot sync are unchanged. COST auto-calculation formula is not changed pending confirmation whether Discount/Margin means discount from RRP or markup.
+V1.1.0 UI FIXES: desktop navigation button is visible; responsive header/logo layout improved; recent activity is a simple list with action, detail, user and timestamp; item numeric fields start blank; ETA uses a date picker; preorder item EDIT button stays inside its row. COST is auto-calculated from RRP and discount percentage.
+
+
+V1.1.0 FIXES
+- Responsive desktop/iPhone navigation and header.
+- Recent activity shows partner actor where available and is included in shared snapshot.
+- Item COST auto-calculates as RRP x (1 - discount percentage / 100).
+- ETA is a date picker; expired ETA is labelled OVERDUE in batch item details.
+- Product image uploads use the existing private Supabase Storage bucket product-images and store the object path.
+- iOS edge swipe from left edge returns to previous in-app module; controls and form inputs are excluded.
+
+IMPORTANT: Product image upload requires the existing product-images bucket policies to permit authenticated upload and read for workspace members. If Storage returns an error, the app displays the error; no false success is shown. No new SQL migration is included. Activity is now stored in the shared app_state snapshot. Existing legacy activity rows that contain only the generic label "User" cannot be reliably attributed retroactively; newly recorded activity uses the logged-in partner code.
