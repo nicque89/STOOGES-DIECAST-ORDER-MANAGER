@@ -1,0 +1,10 @@
+STOOGES DIECAST ORDER MANAGER V2.4 – RELEASE TRACKER FIX
+
+1. Added OVERDUE RELEASE as a new OVERVIEW sub-column.
+2. OVERDUE RELEASE lists items whose ETA end month is earlier than the current Malaysia system month and which are not marked RELEASED.
+3. COMING SOON RELEASE now filters to items whose ETA month/date range includes the current Malaysia system month. Its heading changes automatically (for example, COMING SOON IN DECEMBER 2026, then JANUARY 2027).
+4. RELEASED items are excluded from both release lists. Saving an item into MASTER INVOICE continues to mark it RELEASED regardless of invoice payment status.
+5. Homepage release preview is compact and shows up to three current-month items instead of rendering the full release grid.
+6. Updated app version labels, browser title, and source comment to V2.4.
+
+No SQL migration or database reset is included. Existing Supabase records and the current snapshot structure are preserved.
