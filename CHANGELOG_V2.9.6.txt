@@ -1,0 +1,14 @@
+STOOGES DIECAST ORDER MANAGER V2.9.6 – EDIT ITEM SEQUENCE FIX
+
+- Added a SEQUENCE selector to the standard (single-item) EDIT ITEM form.
+- When an item is assigned to or moved between batches, available sequence labels A–Z are refreshed for the selected batch.
+- The current sequence is preserved when editing an item in its existing batch, provided it is not duplicated by another item.
+- Used sequence labels are disabled and duplicate sequence validation remains active on save.
+- If a batch is selected and no sequence is chosen, the next available sequence is used as a fallback.
+- When an item has no batch, the sequence selector indicates NO BATCH; the item's existing sequence metadata is preserved.
+- Existing item ID and other item properties continue to be updated on the same record; no new item is created by editing.
+- Application/cache version updated to V2.9.6.
+
+No SQL migration or database reset. No changes intended to allocations, invoices, image data, ETA, pricing, packaging, release status, or customer orders.
+
+Validation performed: Node.js syntax check and ZIP integrity check. Live Supabase persistence and iPhone UI behavior were not tested in this environment.
