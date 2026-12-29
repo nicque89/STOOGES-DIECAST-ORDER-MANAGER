@@ -1,0 +1,27 @@
+STOOGES DIECAST ORDER MANAGER · V2.8
+MULTI-PACKAGING ITEM ENTRY + PARTNER ALLOCATION NAVIGATION
+
+BASELINE
+- Built from the supplied V2.7 BATCH ETA / AA HOBBY STORE MARGIN source.
+- Existing database structure and Supabase tables are unchanged.
+- No SQL migration or destructive database operation is included.
+
+COMPONENT 3 — MULTI-PACKAGING ITEM ENTRY
+- For new MINI GT and TARMAC WORKS items, one form can create BOX and/or BLISTER item records.
+- Product name, brand, discount/margin, ETA and uploaded product image are entered once.
+- BOX and BLISTER each retain their own item code, RRP, packaging type and batch sequence.
+- A separate A–Z sequence dropdown is shown beside each selected packaging variant.
+- Sequence defaults to the next unused letter in the selected batch; manual selection is available.
+- Duplicate item codes and duplicate sequence letters within the same batch are rejected.
+- Each generated variant is saved as an individual item record, so Batch List and Item Listing continue to show separate item rows/cards.
+- The same uploaded image path is shared by generated variants.
+- Other brands continue using the standard single-item form.
+
+COMPONENT 2 — NAVIGATION
+- Added PARTNER ALLOCATION shortcut under PREORDER BATCH navigation.
+- Added BATCH LIST return button in PARTNER ALLOCATION.
+
+NOTES / TESTING
+- JavaScript syntax check passed and ZIP integrity checked.
+- No live Supabase login, Storage upload, multi-device sync or iPhone PWA end-to-end test was possible in this build environment.
+- Please test with one MINI GT/TARMAC WORKS item that has both BOX and BLISTER, then confirm the two separate records appear in Batch List and Item Listing.
