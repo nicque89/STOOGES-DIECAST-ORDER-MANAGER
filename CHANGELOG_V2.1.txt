@@ -1,0 +1,36 @@
+STOOGES DIECAST ORDER MANAGER — V2.1 FULL FIX
+
+HOMEPAGE / NAVIGATION
+- Moved Quick Item Search to the very top of the homepage, above dashboard heading and cards.
+- Added CLEAR beside SEARCH. CLEAR removes only the search keyword/results; it does not delete item records.
+- Preserved the homepage scroll position when entering a module and returning to the homepage.
+- Standardized Latest 5 Pre-Orders rows: batch name on the first line, item count/status on the second, and a consistently aligned VIEW action.
+
+ITEM DETAILS / QUICK ITEM SEARCH
+- Separated item code and product name with dedicated spacing and typography.
+- RRP shown in a bold theme-compatible panel.
+- COST shown in a bold yellow panel with red wording.
+- Added Partner Allocation summary for Nick, Scuby and Nel. Empty allocation displays an em dash; saved quantities are aggregated across matching allocation records.
+
+SUPPLIER INVOICE ITEM SEARCH
+- Replaced the iOS datalist/suggestion-bar dependent search with in-app result cards under the search field.
+- Search supports item code, name and brand.
+- Results show item code, full item name and brand. Selecting a result fills aggregate partner allocation quantity and Master Item COST; both fields remain editable.
+- ADD NEW ITEM appears when there are no matching records. It opens the existing Add/Edit Item form.
+- New items are saved to Item Listing and selected into the current invoice line after save.
+- Batch is optional; a new item can be saved with no batch and is not silently assigned to another batch.
+
+ITEM LISTING
+- Rebuilt preview cards to match the supplied default reference: image left, item details right, EDIT button below.
+- Added LIST (default), TILES (2 columns), and GRID (3 columns desktop / 2 columns mobile) view controls.
+- View preference persists locally across refresh. Changing view does not modify item records.
+
+VERSION / DATA SAFETY
+- Updated visible app version to V2.1 in browser title, login, header and footer.
+- No SQL migration, Supabase reset, table deletion, or destructive data operation is included.
+- Existing V2.0 data model and app_state snapshot sync architecture are retained.
+
+VALIDATION
+- node --check app.js passed.
+- ZIP integrity test passed after packaging.
+- This build has not been live-tested against the user's Supabase project, iPhone PWA, or PC/iPhone multi-device sync. Please verify on deployment before entering critical records.
