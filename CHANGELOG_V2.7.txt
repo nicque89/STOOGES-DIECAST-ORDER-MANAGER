@@ -1,0 +1,24 @@
+STOOGES DIECAST ORDER MANAGER V2.7 – BATCH ETA & AA HOBBY STORE DEFAULT MARGIN
+
+BASELINE
+- Based on V2.6. Existing Supabase snapshot data is preserved.
+- No SQL migration, reset, or destructive database operation.
+
+PREORDER BATCH – EDIT BATCH
+- Added ETA TYPE: SINGLE DATE or DATE RANGE.
+- Added calendar date inputs for one ETA date or a FROM/TO date range.
+- Batch ETA is saved with the batch record.
+- When the batch ETA is edited, items previously linked to that batch ETA are updated; item-level ETA overrides are preserved.
+
+ADD / EDIT ITEM
+- Selecting a batch with an ETA pre-fills the item's existing ETA month/month-range fields from the batch date or date range.
+- Selecting another batch refreshes the inherited ETA; selecting a batch without ETA clears the inherited ETA fields.
+- Items retain their own ETA values and record whether the ETA follows the batch or is an item-level override.
+- When the selected batch supplier is AA HOBBY STORE, new items default DISCOUNT / MARGIN to 20%. Other suppliers do not receive this default. The field remains editable.
+
+IMPORTANT
+- Existing item ETA values are not globally overwritten. Existing items are only auto-updated on batch edit when marked as batch-linked or when their ETA matches the batch's previous ETA.
+- No live Supabase, iPhone PWA, or PC browser end-to-end test is available in this build environment. JavaScript syntax and ZIP integrity are checked.
+
+DEPLOYMENT
+- Replace index.html and app.js only. styles.css and all assets are unchanged.
