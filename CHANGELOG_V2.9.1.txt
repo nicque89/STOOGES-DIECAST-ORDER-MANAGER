@@ -1,0 +1,12 @@
+STOOGES DIECAST ORDER MANAGER V2.9.1
+COPY SUBMISSION – ZERO-QUANTITY FIX
+
+- COPY SUBMISSION now includes only item rows with allocated quantity greater than 0.
+- Original item sequence labels (A, B, C, etc.) are preserved; skipped zero-quantity rows do not cause relabelling.
+- TOTAL remains the sum of the copied item quantities.
+- Zero-quantity items remain in the system and are not deleted or modified.
+- No database schema or Supabase migration required.
+
+Deployment:
+- Replace app.js only.
+- index.html and other files are unchanged and are not included in this patch.
