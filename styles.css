@@ -142,3 +142,18 @@ textarea{min-height:88px;line-height:1.45;white-space:pre-wrap;overflow-wrap:any
 .row-actions button{max-width:100%;white-space:normal}
 .row-actions .gold-btn:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:700px){.supplier-invoice-row{align-items:stretch;flex-direction:column}.row-actions{justify-content:stretch}.row-actions button{flex:1 1 100%}}
+
+/* V1.1.7 partner invoice actions and read-only view */
+.partner-invoice-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.partner-invoice-actions button{min-width:88px}
+.payment-status{font-weight:800;letter-spacing:.04em}
+.payment-status.status-unpaid{color:#ef4444}.payment-status.status-partial{color:#eab308}.payment-status.status-paid{color:#22c55e}
+.partner-view-modal{max-width:760px}
+.partner-view-sheet{background:#0b1425;border:1px solid #2b3b56;border-radius:16px;padding:22px}
+.partner-view-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.partner-view-top h2{margin:8px 0;font-size:1.35rem;overflow-wrap:anywhere}
+.partner-view-top small{color:#9aa9bf;letter-spacing:.12em}
+.partner-view-line{display:flex;flex-direction:column;gap:6px;padding:14px 0;border-bottom:1px solid #2b3b56}
+.partner-view-line span{color:#aab6ca}.partner-view-totals{display:grid;gap:12px;margin-top:22px}
+.partner-view-totals>div{display:flex;justify-content:space-between;gap:16px}.partner-view-totals .grand{font-size:1.2rem;color:#e4c36e;font-weight:800;padding-top:12px;border-top:1px solid #40506a}
+@media(max-width:640px){.partner-invoice-row{display:block}.partner-invoice-actions{justify-content:flex-start;margin-top:14px}.partner-invoice-actions button{flex:1 1 calc(50% - 8px)}.partner-view-sheet{padding:16px}}

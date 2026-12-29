@@ -1,0 +1,13 @@
+STOOGES DIECAST ORDER MANAGER — V1.1.7 PATCH
+
+PARTNER INVOICES
+- Replaced combined VIEW / EDIT action with four separate actions: EDIT, VIEW, COPY ORDER, SAVE IMAGE.
+- EDIT opens the existing editable invoice form.
+- VIEW opens a read-only invoice preview; no save/edit controls are shown.
+- COPY ORDER copies a formatted text summary for group posting.
+- SAVE IMAGE generates a downloadable JPEG invoice image. On iPhone, use the downloaded image's Share / Save Image action to add it to Photos; on PC, save it to Pictures or another chosen folder.
+- Payment status labels use red (UNPAID), yellow (PARTIAL), and green (PAID).
+
+DEPLOYMENT
+- Patch files: index.html, app.js, styles.css. Replace these files in the existing GitHub repository; do not run SQL or reset Supabase.
+- This remains the JSONB cloud snapshot beta. Test with a non-critical invoice first.
