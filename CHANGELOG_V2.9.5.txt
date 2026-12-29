@@ -1,0 +1,15 @@
+STOOGES DIECAST ORDER MANAGER V2.9.5 – MANUAL RELEASE MANAGEMENT
+
+- Added release management controls to the existing ITEM DETAILS popup, accessible from Quick Search results and Item Listing item cards.
+- MARK AS RELEASE allows selecting the actual release month/year.
+- RELEASED THIS MONTH uses the current local month/year.
+- Both manual release actions require a confirmation before saving.
+- Manual release date is saved using the selected month; current-month release uses today's local date.
+- Manual release actions are logged as MANUAL_OVERRIDE / MANUAL_OVERRIDE_THIS_MONTH.
+- Item Listing release buttons now open ITEM DETAILS so manual release always follows the confirmation workflow.
+- Existing Supplier Invoice auto-mark-as-released code path was not changed.
+- Updated application version and app.js cache key to V2.9.5.
+
+No SQL migration or database reset.
+
+Validation: JavaScript syntax check and ZIP integrity check performed locally. Live Supabase persistence, iOS rendering, and PC/iPhone end-to-end behavior were not tested.
