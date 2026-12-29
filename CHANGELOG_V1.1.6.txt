@@ -1,0 +1,17 @@
+STOOGES DIECAST ORDER MANAGER — V1.1.6 PATCH
+
+NEW: MANUAL PARTNER INVOICE GENERATION
+- Supplier Invoice list now shows a GENERATE PARTNER INVOICES action for each supplier invoice.
+- Clicking the action opens a preview grouped by Nick, Scuby and Nel.
+- Preview quantities are taken from saved Partner Allocation records for the items on that supplier invoice.
+- Partner invoice unit cost is taken from the corresponding supplier invoice line.
+- Confirm & Generate creates one separate invoice for each partner with a positive allocation.
+- Generated invoices use STG-NICK-0001 / STG-SCUBY-0001 / STG-NEL-0001 numbering.
+- Generated invoices are linked to their source supplier invoice and marked UNPAID.
+- A second generation attempt for the same supplier invoice is blocked to prevent duplicates.
+- Supplier shipping is not copied to partner invoices; it remains on the supplier invoice until a shipping allocation rule is defined.
+- Existing supplier invoices, partner invoices and Supabase app_state data are preserved. No SQL migration or database reset is required.
+
+IMPORTANT
+- This remains the JSONB cloud snapshot beta. After deployment, verify cloud status and test one supplier invoice with known partner allocations before entering live transactions.
+- The generation action creates records in the shared partnerInvoices snapshot. It does not automatically settle payments or change supplier invoice status.
