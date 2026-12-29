@@ -1,0 +1,50 @@
+STOOGES DIECAST ORDER MANAGER — V2.0 FULL BUILD
+
+VERSION
+- Visible version label is V2.0 on login, top header, footer, and browser title.
+
+CUSTOMER ORDERS — PERSONAL WORKSPACE
+- Order-level discount supports RM or percentage.
+- Percentage discount is calculated against the combined subtotal of all order lines.
+- Live summary displays SUBTOTAL, monetary DISCOUNT, GRAND TOTAL, and BALANCE TO PAY.
+- Improved summary spacing and responsive alignment.
+
+PREORDER BATCH / PO ITEMS
+- Batch names use BRAND (DD/MM/YYYY), including the year.
+- Existing batch names are normalized from saved brand and PO open date when the batch list/dashboard renders.
+- Batch List and Latest 5 Pre-Orders sort newest PO open date first.
+- PO item image appears to the left of product details on desktop and above/left of details in compact mobile layout; image uses object-fit: contain.
+- Dates use the existing DD/MM/YYYY formatter.
+
+SUPPLIER INVOICES — MASTER INVOICE
+- Supports multiple item lines in one supplier invoice.
+- Item search accepts item code or product name.
+- Selecting a uniquely matched item fills quantity from the sum of Nick + Scuby + Nel allocations across all matching allocation records, and fills unit cost from Master Item COST.
+- Quantity and unit cost remain manually editable after auto-fill.
+- One shipping fee is applied to the entire invoice; live total includes all line amounts plus shipping.
+- Each saved line retains its item batch reference; invoice stores referenced batch IDs.
+
+PARTNER INVOICES
+- Existing Generate Partner Invoices workflow, preview, and duplicate-generation guard are retained.
+- Partner allocation quantities are aggregated across all saved allocation records for the item in both preview and generation.
+- Invoice cards have distinct UNPAID (red), PARTIAL (yellow), and PAID (green) card treatments.
+
+DASHBOARD / QUICK ITEM SEARCH / MAIN MENU
+- Latest 5 Pre-Orders are sorted newest first and show PO OPEN / PO CLOSED.
+- Quick Item Search supports partial/full code and name; selecting a result opens ITEM DETAILS with image, code, full name, brand, RRP, COST, packaging, ETA/release status, batch, PO date and deadline.
+- GO TO BATCH opens the related batch and scrolls to the item.
+- Main Menu retains responsive two-column grid cards with icon panels, borders, spacing, and wrapping.
+
+DATA SAFETY / LIMITATIONS
+- No SQL migration, Supabase reset, table deletion, or data wipe is included.
+- Existing Supabase app_state snapshot architecture is retained. It remains a last-write-wins snapshot beta; concurrent edits may overwrite each other.
+- Existing Supabase records are not intentionally modified by this build. Batch display names may be normalized in the in-memory app state and subsequently persisted by the existing save flow.
+- Full live Supabase, PC/iPhone, and iPhone PWA end-to-end testing has not been performed in this build environment. Verify after deployment before entering critical new data.
+
+DEPLOYMENT
+- Replace index.html, app.js, and styles.css in the existing GitHub repository. CHANGELOG_V2.0.txt is informational and does not need to be uploaded.
+
+VALIDATION
+- JavaScript syntax check (node --check app.js): passed.
+- ZIP integrity test: passed.
+- Static source checks for required V2.0 functions: passed.
