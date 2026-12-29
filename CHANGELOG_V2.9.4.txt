@@ -1,0 +1,18 @@
+STOOGES DIECAST ORDER MANAGER V2.9.4 – RELEASE TRACKER + UNDO RELEASE FIX
+
+Changes:
+- Release Tracker now forces a single horizontal, non-wrapping marquee track.
+- Card width is calculated from the actual Release Tracker container so three cards fit across the phone viewport; the same sizing adapts to desktop width.
+- Release cards and their images/text are constrained to prevent horizontal clipping and unintended grid wrapping.
+- Recent release wording corrected from JUST RELEASES to JUST RELEASED.
+- Item Listing release action now changes to UNDO RELEASED after a manual release.
+- UNDO RELEASED restores UPCOMING and clears the manual release timestamp/source without a confirmation prompt.
+- If the item is linked to a Supplier Invoice, undo is blocked with an explanation because invoice linkage itself marks the item RELEASED.
+- Application version and app.js cache query updated to V2.9.4.
+
+No SQL migration or database reset.
+
+Validation:
+- JavaScript syntax check passed (node --check).
+- ZIP integrity check performed.
+- No live Supabase, physical iPhone/PWA, or browser animation rendering test was available. Please verify the marquee visually after uploading; the layout now uses the measured tracker width rather than viewport-based card widths.
