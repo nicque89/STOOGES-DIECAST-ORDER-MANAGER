@@ -1,0 +1,34 @@
+STOOGES DIECAST ORDER MANAGER V2.5 – CONSOLIDATED UI & CUSTOMER ORDER FIX
+
+Based on V2.4 RELEASE TRACKER FIX.
+
+1. HOMEPAGE RELEASE TRACKER
+   - Homepage preview now uses a compact 3-column product grid with image, item code, name and ETA.
+   - SEE MORE opens the full Coming Soon Release listing.
+
+2. OVERVIEW DASHBOARD
+   - KPI cards and Recent Batches rows are more compact.
+   - Recent Activity is removed from the homepage/dashboard display and moved to its own OVERVIEW sub-column.
+
+3. RECENT ACTIVITY
+   - Shows only the latest 10 activities in a continuous scrolling ticker.
+   - UUID-only activity details are replaced with a neutral RECORD UPDATED label.
+   - Ticker pauses while hovered or touched.
+
+4. PERSONAL WORKSPACE – CUSTOMER ORDERS
+   - Keeps the existing compact card size.
+   - Cards use status colours: UNPAID red, PARTIAL yellow, FULLY PAID green.
+   - Shows Total Amount, Payment Status and Balance to Settle; remaining details stay behind VIEW.
+
+5. CUSTOMER ORDER FORM
+   - Customer field starts blank and supports typing/autocomplete from the existing Customer Database.
+   - Item selectors start blank.
+   - Selecting an item auto-fills Unit Price using available sellingPrice / retailPrice / RRP data.
+   - Unit Price remains editable and the override is saved on that order only.
+   - Existing multi-item, discount, amount-paid and total calculations are retained.
+
+DATA / DEPLOYMENT
+- No SQL migration or database reset.
+- Existing Supabase snapshot structure and records are preserved.
+- Replace only: index.html, app.js, styles.css.
+- This ZIP does not deploy to GitHub automatically.
