@@ -1,0 +1,26 @@
+STOOGES DIECAST ORDER MANAGER V2.3 – FULL UPDATE
+
+Baseline: V2.2 FULL UPDATE
+Changed files: index.html, app.js, styles.css
+
+Implemented in this patch:
+1. ITEM LISTING search by item code, item name and brand, with SEARCH and CLEAR controls. Search filters the current LIST/TILES/GRID records without deleting data.
+2. ITEM LISTING cards retain tap-to-view and now show EDIT and manual RELEASED/UPCOMING control actions.
+3. Saving a Supplier (Master) Invoice marks each included item RELEASED, regardless of supplier payment status. Unsaved drafts do not trigger release.
+4. RELEASE TRACKER reads UPCOMING items with configured ETA from the item catalogue, sorts by ETA, shows a three-column grid (up to six items on the homepage), and offers SEE MORE.
+5. OUTSTANDING INVOICES now offers MARK AS PARTIAL PAID and MARK AS FULLY PAID. Partial payments accumulate, outstanding balance is recalculated, and payment entries are retained in the supplier invoice record and shown in PAYMENT RECORDS.
+6. Supplier invoice edits preserve existing amountPaid and payment history; payment status/balance are recalculated against the revised total.
+7. Version labels updated to V2.3.
+
+Retained from V2.2:
+- Master invoice change detection and Generate Update to Partner flow.
+- Proportional partner shipping allocation with cent rounding.
+- Partner invoice compact EDIT / VIEW / COPY ORDER actions.
+- SAVE TO GALLERY inside invoice VIEW, using native file sharing where supported and download fallback.
+- Plain-text WhatsApp COPY ORDER formatting.
+
+Important verification notes:
+- JavaScript syntax and ZIP integrity checked locally.
+- No SQL reset or schema migration included.
+- Live Supabase behavior, PC browser behavior, iPhone PWA behavior, file sharing to Photos, and end-to-end payment/update workflows have NOT been tested in a live session. Verify with test records before relying on the new payment and release workflows.
+- Release status is stored on the item record in the existing shared snapshot. No separate release table is introduced.
