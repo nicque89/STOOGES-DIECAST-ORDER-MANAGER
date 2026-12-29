@@ -1,0 +1,17 @@
+STOOGES DIECAST ORDER MANAGER V2.9.3 – FULL FIX PATCH
+
+Included changes:
+- Customer and item autocomplete now use in-app suggestion panels instead of HTML datalist/keyboard suggestions.
+- Supplier invoice save validates requested quantity against currently allocated quantity less previously invoiced quantity for the item.
+- DELETE actions added to Supplier Invoices, Outstanding Invoices (same supplier invoice records), and Partner Invoices, with confirmation.
+- Deleting a supplier invoice also deletes partner invoices generated from that source invoice after confirmation.
+- Release marquee now uses a single horizontal track with responsive three-card sizing on phones.
+- Partner Allocation navigation button uses red background and yellow bold wording.
+- Application version and script cache key updated to V2.9.3.
+
+No SQL migration or database reset. Existing data schema is unchanged.
+
+Important test limitations:
+- Syntax and package integrity checked locally.
+- Live Supabase persistence, concurrent invoice editing, actual iOS keyboard behavior, PWA cache behavior, and PC/iPhone end-to-end flows were not testable here.
+- Quantity validation uses total Partner Allocation as the PO quantity ceiling for each item. Confirm this matches the intended PO quantity model before production use.
