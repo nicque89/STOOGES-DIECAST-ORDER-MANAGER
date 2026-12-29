@@ -1,0 +1,32 @@
+STOOGES DIECAST ORDER MANAGER V2.6 – CONSOLIDATED UPDATE
+
+BASELINE
+- Built from V2.5; retains the existing Supabase snapshot model and existing data.
+- No SQL migration, reset, or destructive data operation.
+
+RELEASE TRACKER
+- Homepage release preview is a continuous horizontal marquee with product cards.
+- Upcoming items follow their saved ETA month/range.
+- Items included in a saved MASTER INVOICE are treated as RELEASED regardless of invoice payment status.
+- Recently released items are labelled JUST RELEASES in bold green for up to 7 days, then leave the marquee.
+- Overdue ETA label in PO item details is bold red.
+
+PERSONAL WORKSPACE – CUSTOMER ORDERS
+- Item field is type-to-search/autocomplete rather than a native select dropdown.
+- Item selection fills UNIT PRICE from Master Item RRP; price remains editable on the order.
+- VIEW is a structured item-by-item detail with totals; zero discount is omitted.
+- COPY produces WhatsApp-friendly order text.
+- SAVE IMAGE (JPEG) creates a shareable JPEG; on supported iPhones it opens the native share sheet.
+- Customer order compact cards retain payment status colour and summary information.
+
+MASTER INVOICE
+- Supplier invoice cards use red/yellow/green status styling.
+- Existing partial/full payment actions remain available in OUTSTANDING INVOICES.
+
+DEPLOYMENT
+- Replace only index.html, app.js, styles.css.
+- CHANGELOG_V2.6.txt is included for reference.
+- No automatic GitHub deployment.
+
+TEST LIMITATION
+- Static syntax and ZIP integrity checks performed. Live Supabase/iPhone/PC end-to-end testing cannot be performed from this build environment; verify on staging before entering production records.
