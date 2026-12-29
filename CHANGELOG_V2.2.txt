@@ -1,0 +1,38 @@
+STOOGES DIECAST ORDER MANAGER — V2.2 FULL UPDATE
+
+BASELINE
+- Built from the supplied V2.1 FULL FIX ZIP.
+- Existing Supabase schema and records are retained; no SQL reset or migration is included.
+
+A. ITEM LISTING — TAP TO VIEW
+- Item cards in LIST, TILES and GRID open the existing ITEM DETAILS popup.
+- EDIT remains a separate action; tapping EDIT does not open the view popup.
+
+D. MASTER INVOICE — PARTNER INVOICE UPDATE
+- Supplier invoice records store a snapshot of supplier details, invoice lines and partner allocations when partner invoices are generated.
+- Changes to supplier invoice lines, unit cost, shipping, supplier/date or partner allocations are detected as UPDATE REQUIRED.
+- GENERATE UPDATE TO PARTNER previews recalculated partner invoices and updates existing linked invoice numbers instead of duplicating them.
+- Existing payment status and amount paid are retained; balance due is recalculated.
+- Partner invoices with removed allocations are flagged for review rather than silently deleted.
+- Manual edits to linked partner invoices are flagged in the update preview.
+
+E. SHIPPING COST — PARTNER INVOICE
+- Master invoice shipping is allocated proportionally by partner quantity.
+- Per-partner amounts are rounded to cents; the final partner receives any rounding remainder so the allocated total matches master shipping.
+- Partner invoice total is item subtotal plus allocated shipping.
+
+F. PARTNER INVOICE ACTIONS
+- EDIT, VIEW and COPY ORDER are arranged in one compact row.
+- SAVE IMAGE is removed from the invoice card and placed inside VIEW as SAVE TO GALLERY.
+- JPEG sharing uses the browser/iOS share sheet when supported; otherwise it falls back to download.
+
+G. COPY ORDER
+- Plain-text summary only: PARTNER, INVOICE DATE, ITEM code/quantity/line total, SHIPPING and GRAND TOTAL.
+- Uses actual newline characters.
+
+VERSION
+- Login, header, footer and browser title updated to V2.2.
+
+TESTING
+- JavaScript syntax check and ZIP integrity check performed.
+- Live Supabase workflows, iPhone Photos save behavior and PC browser behavior still require user acceptance testing.
