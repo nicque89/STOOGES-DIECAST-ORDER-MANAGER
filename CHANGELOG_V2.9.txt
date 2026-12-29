@@ -1,0 +1,22 @@
+STOOGES DIECAST ORDER MANAGER · V2.9 BUG FIX
+KEEP ADD ITEM FORM OPEN DURING BATCH ENTRY
+
+BASELINE
+- Based on V2.8 MULTI-PACKAGING.
+- Only app.js and index.html are included because these are the files changed.
+- No SQL migration, schema change, or destructive database operation.
+
+FIX
+- When ADD ITEM is opened from a specific Batch List card, saving an item no longer closes the form or navigates away.
+- The saved item is persisted and the Batch List behind the modal refreshes.
+- The form remains open for the next item in the same batch.
+- Batch, brand, discount/margin and ETA selections are retained.
+- Item name, item code, RRP and image selection are cleared for the next record.
+- For MINI GT / TARMAC WORKS, BOX remains selected by default, BLISTER resets off, and sequence dropdowns advance to the next unused letters.
+- The user can finish entry using CLOSE or CANCEL.
+- Edit Item and Add Item outside a Batch List context retain their existing close-after-save behavior.
+
+VALIDATION
+- JavaScript syntax check passed.
+- ZIP integrity check passed.
+- Live Supabase, image Storage, PC/iPhone sync and iOS PWA behavior were not testable here.
