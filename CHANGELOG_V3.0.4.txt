@@ -1,0 +1,11 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.4
+FULL BUILD · AUTH RESTORATION FIX
+
+- Adds a 10-second timeout to Supabase saved-session restoration.
+- Adds a 10-second timeout to workspace lookup during session restoration.
+- If either operation hangs, the login button is re-enabled and the user can sign in manually instead of being stuck on RESTORING SESSION.
+- Preserves Supabase URL, publishable key, persistent-session settings, app data structures, and existing cloud records.
+- No database reset. No SQL migration.
+
+Validation: JavaScript syntax and ZIP integrity checks passed.
+Live authentication and iPhone testing remain required after deployment.
