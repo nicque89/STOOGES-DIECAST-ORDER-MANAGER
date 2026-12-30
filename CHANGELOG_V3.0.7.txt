@@ -1,0 +1,6 @@
+V3.0.7 — NAVIGATION PAGE-STATE FIX
+- Removed duplicate per-element navigation click handlers.
+- Centralized menu, drawer, dashboard shortcut and submenu click routing.
+- Made page visibility mutually exclusive with hidden, display, visibility and pointer-events.
+- Added post-layout page-state enforcement after module navigation.
+- No Supabase schema or data migration.
