@@ -1,0 +1,23 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.2 FULL BUILD
+
+Based on V3.0.1 FULL BUILD.
+
+Changes
+1. Global navigation scroll reset: opening any module/submenu resets the page and module content to the top so headings and subnavigation remain visible.
+2. Event and gathering dashboard cards: date labels use DD-MMM-YYYY; date ranges use TO for exactly two days and UNTIL for longer events. Countdown text uses DAYS LEFT before the event, ONE DAY EVENT for one-day events, and DAY N EVENT for multi-day events.
+3. TTFL 88 recurring dashboard card: displays UPCOMING GATHERING, bold TTFL 88 • WEEKLY NIGHT GATHERING, next Friday/Saturday date in DD MMM YYYY (WEEKDAY) format, and Venue: Beside Fook Lim Cafe.
+4. TTFL 88 status panel: HAPPENING SOON before 7:30 PM, HAPPENING NOW from 7:30 PM to 11:29 PM, and ENDED from 11:30 PM to 11:59 PM (Malaysia time).
+5. Event/gathering cards use a right-side green status panel with wrapping text to prevent overflow.
+
+Preservation
+- Retains the V3.0.1 Supabase configuration, authentication flow, existing data model, cloud state keys, and application modules.
+- No database reset or SQL migration included.
+
+Validation
+- JavaScript syntax check: PASS (node --check app.js).
+- ZIP integrity: PASS.
+- Live Supabase authentication, multi-user sync, iOS Safari/PWA layout, and deployed behavior require testing after upload; not claimed as verified here.
+
+Notes
+- TTFL schedule is treated as recurring Friday and Saturday, 7:30 PM–11:30 PM, Malaysia time.
+- No automatic clash/override cancellation rule has been added because the exact desired behavior for an event conflict was not explicitly defined in the available build specification.
