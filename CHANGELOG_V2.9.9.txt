@@ -1,0 +1,42 @@
+STOOGES DIECAST ORDER MANAGER V2.9.9 – DASHBOARD / EVENT & GATHERING UPDATE
+
+Dashboard
+- Replaced INVOICE OUTSTANDING tile with PARTNER ALLOCATION shortcut.
+- Replaced COMING SOON RELEASE tile with ITEM LISTING shortcut.
+- Added separate UPCOMING EVENT and GATHERING feature grids, each using a wide 4:2-style card layout.
+- Added direct navigation from dashboard shortcuts.
+
+Event and Gathering Management
+- Added separate Upcoming Event and Gathering management pages.
+- Added create/edit/remove event and gathering records.
+- Added venue selection and separate Venue Management (add/edit/remove).
+- Added optional extra event dates.
+- Added rearrange controls for event/gathering and venue lists.
+- Added Archived Events / Archived Gatherings.
+- Automatically archives an event or gathering 3 calendar days after its end date.
+- Event and gathering records plus venues are included in the existing shared app_state snapshot.
+
+Release Tracker
+- Rebuilt the marquee as two equal-width repeated groups to avoid the previous blank-gap/partial-card loop issue.
+- Slowed the animation to 180 seconds per loop.
+- Keeps three cards sized to the tracker width on phone layouts.
+- Respects reduced-motion preference.
+- JUST RELEASED remains based on recorded release dates, not item creation date.
+
+Preorder Deadline
+- Replaced ALMOST DUE labels with a deadline countdown based on 3:00 PM Malaysia time.
+- More than 48 hours: days to go.
+- 48 hours or less: live days/hours/minutes countdown.
+- Final hour: hours/minutes only.
+- Countdown refreshes once per minute on dashboard and relevant batch pages.
+
+Preserved
+- Existing V2.9.8 dashboard initial-load flow and local-cache fallback.
+- Existing item, allocation, supplier invoice, partner invoice and customer order records.
+- Existing release management and Supplier Invoice auto-release workflow.
+- No SQL migration or database reset.
+
+Validation
+- JavaScript syntax check passed.
+- ZIP integrity check passed.
+- Live Supabase synchronization, PWA behavior, and actual iPhone/PC layout were not end-to-end tested in this environment.
