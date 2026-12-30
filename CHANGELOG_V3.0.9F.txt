@@ -1,0 +1,15 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.9F PATCH
+
+Dashboard event layout correction:
+- ACTIVE EVENT OF THE DAY and UPCOMING GATHERING now share one outer panel.
+- UPCOMING GATHERING is rendered as a smaller inset sub-card inside that panel.
+- Mobile typography, spacing, card height, and date/status badge sizes are reduced.
+- Gathering date and countdown/time are kept together in a compact line.
+- Existing event and gathering records and click-through management routes are preserved.
+
+Version identification:
+- index.html title, login version, header badge, footer, and app.js cache-buster updated to V3.0.9F.
+- app.js source header updated to V3.0.9F.
+
+Files: index.html, app.js, styles.css, this changelog.
+No database schema, Supabase credentials, or SQL migration changes.
