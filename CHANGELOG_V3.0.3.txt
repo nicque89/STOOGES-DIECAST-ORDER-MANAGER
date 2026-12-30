@@ -1,0 +1,21 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.3
+FULL BUILD · FIX RELEASE
+
+FIX 1 — VERSION LABELS
+- Updated login version, browser title, topbar version, footer version, and app.js cache-busting query to V3.0.3.
+- Removes stale V2.9.9 / V3.0.1 labels from the shipped HTML.
+
+FIX 2 — GLOBAL NAVIGATION SCROLL RESET
+- Strengthened the shared navigation scroll reset used by openModule().
+- Resets document, page, module content, module layout, and main scroll positions.
+- Reapplies reset across animation frames and short post-layout delays for mobile Safari/PWA reflow.
+- Applies centrally to all modules and submenus.
+
+PRESERVED
+- Existing Supabase URL/key and session settings.
+- Existing app modules and shared/personal workspace data structures.
+- No database reset and no SQL migration.
+
+VALIDATION
+- JavaScript syntax check and ZIP integrity check passed.
+- Live Supabase and iPhone end-to-end behavior still require deployment/device verification.
