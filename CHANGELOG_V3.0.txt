@@ -1,0 +1,24 @@
+STOOGES DIECAST ORDER MANAGER V3.0 — SUPABASE AUTH / PWA SESSION RESTORATION FIX
+
+Authentication repair
+- Restored the missing SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY constants.
+- Restored the shared supabaseClient and signedInUser declarations before application functions use them.
+- Added a single shared Supabase initialization promise to prevent duplicate client initialization.
+- Login now waits for Supabase initialization and session restoration before attempting sign-in.
+- Kept persistSession, autoRefreshToken, and detectSessionInUrl enabled.
+- Made sign-out channel cleanup safe when the realtime channel is absent.
+
+PWA / cache
+- Updated visible application version labels to V3.0.
+- Updated the app.js query version to v3.0 so browsers and installed Home Screen PWAs request the corrected JavaScript instead of a cached V2.9.9 script.
+- No service-worker file was present in the supplied V2.9.9 ZIP, so no service-worker cache lifecycle was changed.
+
+Data safety
+- No database schema, SQL, table, row, workspace, or storage bucket changes.
+- No database reset or migration.
+- Existing local cache, IndexedDB, cloud snapshot, partner allocation, order, invoice, event, gathering, venue, and release logic retained from V2.9.9.
+
+Validation
+- JavaScript syntax check: pending.
+- ZIP integrity check: pending.
+- Live Supabase login, cloud sync, and actual iPhone Home Screen PWA session restoration require real-device testing and were not executed in this build environment.
