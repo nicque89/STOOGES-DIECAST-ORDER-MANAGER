@@ -1,0 +1,29 @@
+STOOGES DIECAST ORDER MANAGER V3.0.1 — FULL BUILD
+Based on the uploaded V2.9.9_FULL_FIX source.
+
+Component 1 — Supabase / PWA Session Restoration
+- Restored Supabase project URL, publishable key, and client/user declarations.
+- Manual login stays disabled while the saved session is being checked/restored.
+- A valid saved session opens the shared workspace automatically.
+- Login becomes available only after the session check completes without a valid session.
+- Added guards against duplicate initialization and overlapping login requests.
+- Preserved persistSession, autoRefreshToken, and detectSessionInUrl.
+- No account/password reset, database reset, or SQL migration.
+
+Component 2 — Dashboard Event & Gathering
+- Replaced the two separate Upcoming Event and Gathering dashboard grids with one combined full-width card.
+- The combined card displays the next active Event and next active Gathering when present.
+- Preserved existing event/gathering source collections and event countdown rendering.
+- Removed ACTIVE BATCHES and TOTAL ORDER QTY tiles from the dashboard top row.
+- Kept PARTNER ALLOCATION and ITEM LISTING shortcuts.
+
+Component 3 — Settings / Main Menu
+- Removed standalone Main Menu item 11 EVENT & GATHERING.
+- Kept event and gathering management under Main Menu 09 SETTINGS.
+- Added UPCOMING EVENT & GATHERING and VENUE MANAGEMENT Settings entries.
+- Event and Gathering management remain accessible from the combined management page.
+- Preserved existing event, gathering, venue, archive and auto-archive data/functions.
+
+Validation
+- JavaScript syntax check and ZIP integrity check run during build.
+- Live Supabase authentication, cloud data and iPhone PWA behavior still require user-side testing after deployment.
