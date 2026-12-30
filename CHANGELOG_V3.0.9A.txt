@@ -1,0 +1,17 @@
+STOOGES DIECAST ORDER MANAGER · V3.0.9A
+
+CORRECTION PATCH — DASHBOARD & SETTINGS
+
+DASHBOARD
+- Restored and retained the LATEST 5 PRE-ORDERS panel beneath the new dashboard shortcuts.
+- Shows up to five most recently opened non-archived preorder batches.
+- VIEW ALL opens the existing Batch List; each VIEW action opens the corresponding batch using the existing navigation.
+- Retains Quick Item Search, Upcoming Event/Gathering, Partner Allocation and Item Listing.
+- Does not restore the removed Release Tracker or Main Menu blocks.
+
+SETTINGS
+- Retains the existing six settings entries: Supplier Management, Brand Management, Item Management, General Settings, Event Management and Venue Management.
+
+PATCH SCOPE
+- Only index.html and app.js are changed.
+- No CSS, assets, database schema, SQL, Supabase configuration, keys or stored records are changed.
