@@ -1,0 +1,11 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.6
+FULL BUILD · NAVIGATION PAGE-STATE FIX
+
+- Made page visibility explicit using the hidden attribute and synchronized active classes / aria-hidden state.
+- Centralized home/module page switching through setActivePage().
+- Prevented cloud realtime updates from repainting Dashboard while a module is open.
+- Prevented renderHome() from running while Dashboard is inactive.
+- Removed redundant direct click handlers for Dashboard menu shortcuts; delegated navigation remains the single click route.
+- Added strict CSS visibility rules for inactive pages and cache-busted app.js with V3.0.6.
+
+No Supabase schema, database, workspace, or stored data changes.

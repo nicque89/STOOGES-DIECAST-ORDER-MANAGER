@@ -269,3 +269,8 @@ textarea{min-height:88px;line-height:1.45;white-space:pre-wrap;overflow-wrap:any
 
 /* V2.8 multi-packaging item form */
 .variant-builder{display:grid;gap:12px}.variant-row{display:grid;grid-template-columns:minmax(90px,.7fr) minmax(100px,.7fr) minmax(150px,1.4fr) minmax(110px,.8fr);gap:10px;align-items:end;padding:14px;border:1px solid var(--line,#293954);border-radius:14px;background:rgba(5,12,25,.35)}.variant-row label{display:grid;gap:7px;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--muted,#9aa8bc)}.variant-row input,.variant-row select{width:100%;min-width:0}.variant-row .variant-check{display:flex;align-items:center;gap:8px;min-height:46px;color:var(--text,#f4f6fb);font-size:13px}.variant-row .variant-check input{width:18px;height:18px;accent-color:#d9b65d}.variant-builder>small{color:var(--muted,#9aa8bc)}@media(max-width:700px){.variant-row{grid-template-columns:1fr 1fr}.variant-row .variant-check{grid-column:1/-1;min-height:28px}}
+
+/* V3.0.6: explicit page visibility is authoritative on mobile Safari/PWA. */
+.page[hidden], [hidden] { display:none !important; }
+.page:not(.active) { display:none !important; }
+.page.active:not([hidden]) { display:block !important; }
