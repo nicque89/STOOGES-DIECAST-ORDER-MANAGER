@@ -1,0 +1,10 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.9H PATCH
+
+Fixes:
+- Removed the duplicate active-event date from the status tile; the date remains in the event details once.
+- Changed the TTFL countdown text to show only the day countdown (for example, 1 DAY LEFT).
+- Kept the gathering time (7:30–11:30PM) as a separate single display in the gathering details row.
+- Standardized visible version labels and the app.js cache-buster to V3.0.9H / 3.0.9h.
+
+No database schema, Supabase credentials, or SQL migrations changed.
+Validation: JavaScript syntax, HTML parsing, duplicate-output source checks, and ZIP integrity checked. Not live-tested against Supabase or physical devices.
