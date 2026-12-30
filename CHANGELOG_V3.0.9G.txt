@@ -1,0 +1,12 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.9G PATCH
+
+Fixes:
+- Rebuilt the Dashboard event/gathering panel structure to use exactly one outer panel and one compact gathering inset.
+- Removed nested button markup from the gathering card to avoid invalid interactive nesting and inherited button borders/styles.
+- Kept the active event in a compact left/right layout and gathering details centered in a smaller inset below.
+- Kept gathering date and countdown together in a wrapping inline row; countdown no longer floats outside the inset.
+- Added keyboard activation for the gathering card.
+- Standardized visible version labels and cache-buster to V3.0.9G / 3.0.9g.
+
+No database schema, Supabase credentials, or SQL migrations changed.
+Validation: JavaScript syntax and HTML parsing checked; not live-tested against Supabase or physical devices.
