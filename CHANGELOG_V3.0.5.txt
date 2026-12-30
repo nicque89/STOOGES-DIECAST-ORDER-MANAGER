@@ -1,0 +1,31 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.5
+FULL BUILD · AUTH + NAVIGATION FIX
+
+BASELINE
+- Built from the complete GitHub main-branch source ZIP supplied by the user.
+- Includes the full app source, styles, manifest, assets, setup reference, and historical changelogs.
+
+AUTHENTICATION FIX
+- Manual login is no longer held disabled while saved-session restoration runs in the background.
+- Saved-session and workspace checks have bounded timeouts.
+- A failed or timed-out saved-session restore leaves the manual login form available.
+- Manual workspace lookup is also bounded so the submit flow cannot wait forever.
+- Prevents the previous background restoration state from being the only path into the app.
+
+NAVIGATION FIX
+- Uses the document's actual scrolling element as the primary scroll container.
+- Resets the document scroll after navigation/render, rather than relying on guessed nested containers.
+- Keeps dashboard return position handling.
+
+PRESERVED
+- Existing Supabase project URL and publishable key.
+- Persistent session and token refresh settings.
+- Existing shared and personal app data structures.
+- Existing CSS, assets, manifest, setup SQL reference, and all app modules.
+- No database reset and no SQL migration.
+
+VALIDATION
+- JavaScript syntax check: PASS.
+- Full ZIP integrity check: PASS.
+- Required local files and referenced assets included.
+- Live Supabase authentication, iPhone Safari/PWA behavior, and partner multi-user sync must still be verified after deployment.

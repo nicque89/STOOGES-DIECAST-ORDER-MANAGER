@@ -1,4 +1,4 @@
-/* STOOGES DIECAST ORDER MANAGER V3.0.4 — navigation, event panels and recurring TTFL */
+/* STOOGES DIECAST ORDER MANAGER V3.0.5 — navigation, event panels and recurring TTFL */
 const styleFix=document.createElement('style');styleFix.textContent='.custom-autocomplete-wrap,.order-item-row .span-2{position:relative}.app-autocomplete{position:absolute;z-index:10050;left:0;right:0;top:100%;max-height:220px;overflow:auto;background:#111c2d;border:1px solid #c5a34a;border-radius:10px;box-shadow:0 12px 30px #0008}.app-autocomplete-option{display:flex;width:100%;gap:8px;flex-direction:column;text-align:left;padding:10px 12px;background:transparent;color:#f5f5f5;border:0;border-bottom:1px solid #34435c}.app-autocomplete-option:active,.app-autocomplete-option:hover{background:#26364f}.release-marquee{display:block!important;position:relative;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important}.release-marquee-track{display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;gap:10px!important;width:max-content!important;max-width:none!important;animation:releaseScroll 180s linear infinite!important;will-change:transform}.release-marquee-track{gap:0!important}.release-marquee-group{display:flex!important;flex:0 0 auto!important;gap:10px!important;padding-right:10px!important;align-items:stretch!important}.release-marquee-group>.release-tile{box-sizing:border-box!important;display:flex!important;flex:0 0 var(--release-card-width,220px)!important;width:var(--release-card-width,220px)!important;min-width:var(--release-card-width,220px)!important;max-width:var(--release-card-width,220px)!important;overflow:hidden!important}.release-marquee-track .release-tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;flex:0 0 auto}.release-marquee-track .release-tile b,.release-marquee-track .release-tile strong,.release-marquee-track .release-tile small{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal}.release-marquee:hover .release-marquee-track{animation-play-state:paused}@keyframes releaseScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.allocation-nav{margin-top:14px}.batch-item-row[data-open-item]{cursor:pointer}.batch-item-row[data-open-item]:focus-visible{outline:2px solid #d9b65d;outline-offset:3px}.quick-allocation{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:14px!important}.quick-allocation>b{grid-column:1/-1}.quick-allocation span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:14px 6px;border:1px solid var(--line,#34435c);border-radius:12px;background:rgba(120,140,170,.08);font-size:13px;font-weight:800;text-align:center}.quick-allocation span::first-line{font-weight:800}.quick-allocation span{font-size:15px}.quick-allocation span strong{font-size:25px}.quick-release-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin-top:12px}.quick-release-actions button{min-width:0;min-height:58px;white-space:normal!important;line-height:1.2!important;padding:10px 12px!important;text-align:center}.quick-release-actions #quickMarkRelease{max-width:100%}.quick-release-actions #quickMarkRelease::first-line{line-height:1.2}.quick-release-actions label,.quick-release-actions input{grid-column:1/-1}.quick-release-actions label{margin-top:4px}.quick-release-actions input{width:100%;box-sizing:border-box}.quick-release-panel{margin-top:18px!important;padding-top:16px!important}.quick-item-detail>#quickGoBatch{margin-top:18px!important}.batch-search-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:stretch}.batch-search-controls input{min-width:0}.batch-search-controls button{white-space:nowrap}.batch-list-card [data-view]{min-height:44px}.allocation-nav button,#returnBatchList{background:#a81724!important;color:#ffe45c!important;font-weight:800!important}.dashboard-shortcuts .stat-card{min-height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;text-align:left}.event-feature-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}.event-feature-card,.event-feature-empty{width:100%;min-height:160px;aspect-ratio:2/1;box-sizing:border-box;border:2px solid #c5a34a;border-radius:24px;background:linear-gradient(120deg,#15345d,#20558a);color:#fff;padding:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;text-align:left}.event-feature-card strong{font-size:clamp(20px,3vw,32px);font-weight:900;line-height:1.15}.event-feature-card span{font-size:14px}.event-date-pill{font-weight:800}.event-countdown{align-self:flex-end;background:#d9f4e2;color:#17613a;border-radius:12px;padding:12px 14px;font-size:18px;font-weight:950;max-width:42%;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.15}.event-feature-empty{background:linear-gradient(120deg,#15345d,#20558a)}.event-feature-empty span{font-size:20px;font-weight:800}.reorder-controls[hidden]{display:none!important}.event-admin-row{align-items:center}.archived-events{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px}.archived-events summary{font-weight:800;cursor:pointer}.release-marquee-track{animation-duration:180s!important}@media(prefers-reduced-motion:reduce){.release-marquee-track{animation:none!important;transform:none!important}}@media(max-width:600px){.event-feature-card,.event-feature-empty{min-height:145px;padding:16px;border-radius:18px}.event-countdown{align-self:flex-start}.batch-search-controls{grid-template-columns:minmax(0,1fr) auto auto}}';styleFix.textContent += "\n.event-feature-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:18px 0}\n.event-combined-card{width:100%;box-sizing:border-box;border:2px solid #c5a34a;border-radius:24px;background:linear-gradient(120deg,#15345d,#20558a);color:#fff;padding:24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}\n.event-combined-card .event-feature-card,.event-combined-card .event-feature-empty{min-height:210px;aspect-ratio:auto;border:0;background:transparent;padding:8px;box-shadow:none;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(112px,34%);grid-template-rows:auto auto auto 1fr;align-items:center;column-gap:14px}.event-combined-card .event-feature-card .eyebrow,.event-combined-card .event-feature-card strong,.event-combined-card .event-feature-card>span:not(.event-date-pill){grid-column:1}.event-combined-card .event-feature-card .event-date-pill{grid-column:1}.event-combined-card .event-feature-card .event-countdown{grid-column:2;grid-row:1/5;align-self:stretch;justify-self:stretch;max-width:none;display:flex;align-items:center;justify-content:center;background:#16834a;color:#fff;border-radius:16px;font-size:clamp(16px,2vw,23px);padding:12px;line-height:1.15}.event-combined-card .event-feature-card+.event-feature-card{border-left:1px solid #ffffff38}\n.event-combined-card .event-feature-card{border-radius:14px}\n.event-combined-card .event-feature-card+.event-feature-card{border-left:1px solid #ffffff38}\n.event-combined-empty{grid-column:1/-1;padding:20px;font-weight:800;font-size:clamp(20px,3vw,30px)}\n.event-combined-card .ttfl-feature-card strong{font-weight:950}.event-combined-card .ttfl-feature-card .ttfl-status{white-space:normal;text-transform:uppercase}@media(max-width:600px){.event-combined-card{grid-template-columns:1fr;padding:16px;gap:8px}.event-combined-card .event-feature-card{min-height:150px;grid-template-columns:minmax(0,1fr) minmax(96px,32%);column-gap:8px}.event-combined-card .event-feature-card+.event-feature-card{border-left:0;border-top:1px solid #ffffff38;padding-top:18px}.event-combined-card .event-feature-card .event-countdown{font-size:15px;padding:8px}}\n";document.head.append(styleFix);
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const menus={OVERVIEW:['DASHBOARD','ACTION REQUIRED','COMING SOON RELEASE','OVERDUE RELEASE','RECENT ACTIVITY'],'PREORDER BATCH':['BATCH LIST','ACTIVE BATCHES','CREATE NEW BATCH','ITEM LISTING','BATCH SUMMARY','PARTNER ALLOCATION'],'PARTNER ALLOCATION':['PARTNER ALLOCATION','SUPPLIER SUBMISSION','ORDER SUMMARY'],'MASTER INVOICE':['SUPPLIER INVOICES','OUTSTANDING INVOICES','PARTNER INVOICES','PAYMENT RECORDS'],'RECONCILIATION':['ORDER VS INVOICE','INVOICE VS RECEIVING','HISTORY'],'SHIPMENT & RECEIVING':['SHIPMENT & TRACKING','RECEIVING CHECKLIST'],'ORDER HISTORY':['ORDER SEARCH','ORDER DETAILS'],'REPORTS':['PERFORMANCE OVERVIEW','PARTNER PERFORMANCE','BATCH & SUPPLIER REPORT','FINANCIAL SUMMARY'],'SETTINGS':['SUPPLIER MANAGEMENT','BRAND MANAGEMENT','ITEM MANAGEMENT','GENERAL SETTINGS','UPCOMING EVENT & GATHERING','VENUE MANAGEMENT'],'PERSONAL WORKSPACE':['CUSTOMER DATABASE','CUSTOMER ORDERS','CUSTOMER ORDER SEARCH','INVOICE GENERATOR','PAYMENT TRACKER','PERSONAL SALES REPORT']};
@@ -75,7 +75,7 @@ function supplierName(sid){return db.suppliers.find(x=>x.id===sid)?.name||'NOT L
 function batchItems(bid){return db.items.filter(x=>x.batchId===bid)}
 function money(n){return 'RM '+Number(n||0).toFixed(2)}
 let homeScrollY=0;
-function goHome(){moduleHistory=[];menu='OVERVIEW';sub='DASHBOARD';$('#module').classList.remove('active');$('#home').classList.add('active');renderHome();requestAnimationFrame(()=>window.scrollTo({top:homeScrollY,behavior:'instant'}))}
+function goHome(){moduleHistory=[];menu='OVERVIEW';sub='DASHBOARD';$('#module').classList.remove('active');$('#home').classList.add('active');renderHome();requestAnimationFrame(()=>window.scrollTo({top:homeScrollY,left:0,behavior:'instant'}))}
 function applyTheme(){document.body.dataset.theme=db.theme||'dark';$('#themeToggle').textContent=db.theme==='dark'?'☀️ DARK':'🌙 LIGHT'}
 $('#themeToggle').onclick=()=>{db.theme=db.theme==='dark'?'light':'dark';applyTheme();persist()};
 $('#today').textContent=new Intl.DateTimeFormat('en-MY',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).format(new Date());
@@ -89,7 +89,17 @@ function isIOSDevice(){return /iPhone|iPad|iPod/.test(navigator.userAgent)|| (na
 function goPrevious(){if($('#navDrawer')?.classList.contains('open')){$('#navDrawer').classList.remove('open');return}if(moduleHistory.length){const prev=moduleHistory.pop();if(prev.menu==='OVERVIEW'){goHome();return}menu=prev.menu;sub=prev.sub;openModule(menu,sub)}else if($('#module')?.classList.contains('active'))goHome()}
 if(isIOSDevice()){let sx=0,sy=0,tracking=false;document.addEventListener('touchstart',e=>{if(e.touches.length!==1)return;const t=e.target;if(t.closest('input,textarea,select,button,a,[contenteditable="true"],.modal-backdrop,.nav-drawer'))return;sx=e.touches[0].clientX;sy=e.touches[0].clientY;tracking=sx<24},{passive:true});document.addEventListener('touchend',e=>{if(!tracking)return;tracking=false;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(dx>85&&Math.abs(dy)<65)goPrevious()},{passive:true})}
 
-function resetModuleScroll(){const reset=()=>{const targets=[document.scrollingElement,document.documentElement,document.body,$('#module'),$('#moduleContent'),$('.module-layout'),$('main')].filter(Boolean);targets.forEach(el=>{try{el.scrollTop=0;el.scrollLeft=0}catch(_){}});window.scrollTo(0,0)};reset();requestAnimationFrame(()=>{reset();requestAnimationFrame(reset)});setTimeout(reset,80);setTimeout(reset,240)}
+function resetModuleScroll(){
+  const reset=()=>{
+    const scroller=document.scrollingElement||document.documentElement;
+    if(scroller){scroller.scrollTop=0;scroller.scrollLeft=0;}
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+    window.scrollTo(0,0);
+  };
+  reset();
+  requestAnimationFrame(()=>{reset();requestAnimationFrame(reset)});
+}
 function openModule(m,s){if($('#home')?.classList.contains('active'))homeScrollY=window.scrollY;if($('#module')?.classList.contains('active')&&(menu!==m||sub!==(s||menus[m][0])))moduleHistory.push({menu,sub});menu=m;sub=s||menus[m][0];$('#home').classList.remove('active');$('#module').classList.add('active');$('#moduleEyebrow').textContent=m;$('#moduleTitle').textContent=m;$('#subnav').innerHTML=menus[m].map(x=>`<button class="${x===sub?'active':''}" data-sub="${esc(x)}">${esc(x)}</button>`).join('');$('#subnav').querySelectorAll('button').forEach(b=>b.onclick=()=>b.dataset.sub==='PARTNER ALLOCATION'&&m==='PREORDER BATCH'?openModule('PARTNER ALLOCATION','PARTNER ALLOCATION'):openModule(m,b.dataset.sub));$('#navDrawer')?.classList.remove('open');render();resetModuleScroll()}
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const [m,s]=b.dataset.go.split('|');openModule(m,s)});
 function modal(title,body,onSave){const el=document.createElement('div');el.className='modal-backdrop';el.innerHTML=`<div class="item-modal"><div class="panel-head"><h4>${esc(title)}</h4><button class="remove-btn" data-x>CLOSE ✕</button></div><div class="form-grid">${body}</div><div class="modal-actions"><button class="outline-btn" data-x>CANCEL</button><button class="gold-btn" id="saveModal">SAVE</button></div><div id="modalError" class="error-text"></div></div>`;document.body.append(el);el.querySelectorAll('[data-x]').forEach(x=>x.onclick=()=>el.remove());el.querySelector('#saveModal').onclick=async()=>{const btn=el.querySelector('#saveModal');btn.disabled=true;btn.textContent='SAVING…';try{const result=await onSave(el);persist();if(result&&result.keepOpen){render();if(typeof result.reset==='function')result.reset();el.querySelector('#modalError').textContent='ITEM SAVED. READY FOR THE NEXT ITEM.';btn.disabled=false;btn.textContent='SAVE';}else{el.remove();render()}}catch(e){el.querySelector('#modalError').textContent=e.message||'Unable to save';btn.disabled=false;btn.textContent='SAVE'}};return el}
@@ -458,34 +468,40 @@ async function showApp(user,workspaceLabel){
 }
 async function initSupabaseAuth(){
   if(authInitializing)return;
-  authInitializing=true;setLoginAvailability(false,'Checking saved partner session…');
+  authInitializing=true;
+  setLoginAvailability(false,'CONNECTING TO SECURE LOGIN…');
   try{
-    if(!window.supabase?.createClient)throw new Error('Supabase library could not load. Check internet connection and refresh.');
+    if(!window.supabase?.createClient)throw new Error('Supabase library could not load. Check your internet connection, then refresh.');
     if(!supabaseClient)supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    const {data:{session},error}=await withAuthTimeout(supabaseClient.auth.getSession(),'Saved session check timed out. Please sign in.',10000);
-    supabaseClient.auth.onAuthStateChange((event,session)=>{
-      if((event==='SIGNED_IN'||event==='INITIAL_SESSION')&&session?.user&&!$('#authGate')?.hidden&&!authAttemptBusy&&!sessionRestoreHandled&&!signedInUser){
-        sessionRestoreHandled=true;
-        setLoginAvailability(false,'Restoring your partner session…');
-        supabaseClient.from('workspaces').select('*').then(({data,error})=>{if(!error)showApp(session.user,data?.[0]?.name||'STOOGES WORKSPACE');}).catch(err=>console.warn('Late session restore failed',err));
-      }
-    });
-    if(error)throw error;
-    if(session?.user){
+    // Do not keep the login form locked while checking a saved session.
+    setLoginAvailability(true,'You can sign in while the saved session is being checked.');
+    const sessionResult=await withAuthTimeout(supabaseClient.auth.getSession(),'Saved session check timed out. You can sign in manually.',8000);
+    if(sessionResult.error)throw sessionResult.error;
+    const session=sessionResult.data?.session;
+    if(session?.user&&!authAttemptBusy&&!signedInUser&&!sessionRestoreHandled){
       sessionRestoreHandled=true;
-      setLoginAvailability(false,'Restoring your partner session…');
-      const {data:workspaces,error:workspaceError}=await withAuthTimeout(supabaseClient.from('workspaces').select('*'),'Workspace restore timed out. Please sign in again.',10000);
-      if(workspaceError)throw workspaceError;
-      await showApp(session.user,workspaces?.[0]?.name||'STOOGES WORKSPACE');
-    }else{
-      setLoginAvailability(true,'Please sign in using your registered partner account.');
+      authMessage('Saved session found. Restoring workspace…',false);
+      try{
+        const result=await withAuthTimeout(supabaseClient.from('workspaces').select('*'),'Workspace restore timed out. Please sign in manually.',8000);
+        if(result.error)throw result.error;
+        if(!authAttemptBusy&&!signedInUser)await showApp(session.user,result.data?.[0]?.name||'STOOGES WORKSPACE');
+      }catch(restoreError){
+        console.warn('Saved workspace restoration failed; manual login remains available.',restoreError);
+        sessionRestoreHandled=false;
+        if(!signedInUser)setLoginAvailability(true,'Saved session could not be restored. Please sign in manually.');
+      }
     }
-  }catch(err){console.error('Supabase session restoration failed',err);setLoginAvailability(true,(err.message||'Unable to restore session.')+' You can sign in manually.');}
-  finally{authInitializing=false;}
+  }catch(err){
+    console.error('Supabase session restoration failed',err);
+    if(!signedInUser)setLoginAvailability(true,(err.message||'Unable to restore saved session.')+' Please sign in manually.');
+  }finally{
+    authInitializing=false;
+    if(!signedInUser&&!authAttemptBusy)setLoginAvailability(true,'Please sign in using your registered partner account.');
+  }
 }
 $('#loginForm')?.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(!authReady||authInitializing||authAttemptBusy){authMessage('Please wait while the saved session check finishes.',false);return;}
+  if(!authReady||!supabaseClient||authAttemptBusy){authMessage('Secure login is still connecting. Please try again in a moment.',false);return;}
   if(!supabaseClient){authMessage('Authentication is not ready. Please refresh the app.',true);return;}
   authAttemptBusy=true;
   const email=$('#loginEmail').value.trim(),password=$('#loginPassword').value;
@@ -493,12 +509,12 @@ $('#loginForm')?.addEventListener('submit',async e=>{
   try{
     const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
     if(error)throw error;
-    const {data:workspaces,error:workspaceError}=await supabaseClient.from('workspaces').select('*');
+    const {data:workspaces,error:workspaceError}=await withAuthTimeout(supabaseClient.from('workspaces').select('*'),'Workspace lookup timed out. Please try again.',10000);
     if(workspaceError)throw workspaceError;
     if(!workspaces?.length)throw new Error('Login berjaya tetapi tiada workspace yang boleh diakses untuk akaun ini.');
     await showApp(data.user,workspaces[0].name||'STOOGES WORKSPACE');
   }catch(err){authMessage(err.message||'Login failed.',true);}
-  finally{authAttemptBusy=false;setLoginAvailability(true);btn.textContent='LOGIN';}
+  finally{authAttemptBusy=false;if(!signedInUser)setLoginAvailability(true);btn.textContent='LOGIN';}
 });
 $('#signOutBtn')?.addEventListener('click',async()=>{
   if(supabaseClient)await supabaseClient.auth.signOut();
