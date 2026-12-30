@@ -1,0 +1,8 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.9D PATCH
+
+1. Dashboard: added UPCOMING RELEASE ITEMS horizontal auto-scrolling marquee sourced from existing item records with a valid ETA and not marked RELEASED. Duplicate visual track provides continuous looping; reduced-motion preference disables animation.
+2. Dashboard mobile layout: compacted event/gathering feature cards and Partner Allocation / Item Listing shortcuts to reduce vertical space.
+3. Login/session startup: retained Supabase persistent session settings, removed redundant workspace lookups, rendered locally saved workspace before cloud hydration, and moved product-image URL hydration to the background so it does not block the login screen. Workspace membership is still verified by the existing membership query before cloud state is loaded.
+4. Existing LATEST 5 PRE-ORDERS and prior dashboard/settings components are retained.
+
+No database schema or SQL migration changes. Upload app.js, index.html, and styles.css to replace the existing files.

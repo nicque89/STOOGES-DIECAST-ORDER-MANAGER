@@ -516,6 +516,16 @@ function renderHome(){
    if(b.dataset.eventType==='TTFL')openModule('SETTINGS','TTFL MANAGEMENT');
    else openModule('SETTINGS',b.dataset.eventType==='EVENT'?'EVENT MANAGEMENT':'GATHERING MANAGEMENT');
  });
+ const releaseHost=$('#homeReleaseMarquee');
+ if(releaseHost){
+   const currentMonth=localDateISO().slice(0,7);
+   const upcoming=db.items.filter(item=>itemReleaseStatus(item)!=='RELEASED').filter(item=>{const bounds=etaBounds(item);return !!bounds.to&&bounds.to>=currentMonth;}).slice().sort((a,b)=>etaSortValue(a).localeCompare(etaSortValue(b)));
+   if(upcoming.length){
+     const tiles=upcoming.map(item=>releaseTile(item)).join('');
+     releaseHost.innerHTML=`<div class=\"release-marquee-track\"><div class=\"release-marquee-group\">${tiles}</div><div class=\"release-marquee-group\" aria-hidden=\"true\">${tiles}</div></div>`;
+   }else releaseHost.innerHTML='<p class=\"muted\">No upcoming release items with an ETA recorded.</p>';
+ }
+ $('#homeReleaseViewAll')?.addEventListener('click',()=>openModule('OVERVIEW','COMING SOON RELEASE'));
 }
 
 function authMessage(message,isError=false){const el=$('#authMessage');if(el){el.textContent=message;el.className=isError?'auth-message error':'auth-message';}}
@@ -534,30 +544,24 @@ async function hydrateProductImages(){
 async function showApp(user,workspaceLabel){
   signedInUser=user;
   const shell=$('.app-shell'),gate=$('#authGate');
-  if(shell)shell.hidden=true;
-  if(gate){gate.hidden=false;authMessage('Loading your saved workspace data…');}
+  if(gate){gate.hidden=true;}
+  if(shell)shell.hidden=false;
   $('#accountEmail').textContent=user.email||'SIGNED IN';
   if($('#workspaceStatus'))$('#workspaceStatus').textContent=workspaceLabel||'STOOGES WORKSPACE';
-  cloudReady=false;setCloudStatus('LOADING DATA…');
-  // Read the local cache before exposing the dashboard; never render seed zeros as real data.
+  cloudReady=false;setCloudStatus('RESTORING WORKSPACE…');
+  // Render the locally saved workspace immediately; cloud sync continues before edits are enabled.
   await load();
+  applyTheme();renderHome();render();
   try{
     await establishWorkspace(user);
     await pullCloudState();
-    await hydrateProductImages();
-    applyTheme();
-    renderHome();
-    render();
-    if(gate)gate.hidden=true;
-    if(shell)shell.hidden=false;
+    applyTheme();renderHome();render();
     setCloudStatus('CLOUD SYNCED');
+    // Product image signing is non-blocking so it cannot hold the login screen open.
+    hydrateProductImages().then(()=>{if($('#home')?.classList.contains('active'))renderHome();else if($('#module')?.classList.contains('active'))render();}).catch(e=>console.warn('Background product image hydration failed',e));
   }catch(e){
     cloudReady=false;
     console.error('Workspace startup/cloud hydration failed',e);
-    // Keep locally cached records visible if cloud is temporarily unavailable.
-    applyTheme();renderHome();render();
-    if(gate)gate.hidden=true;
-    if(shell)shell.hidden=false;
     setCloudStatus('SYNC ERROR · '+(e.message||'Cloud unavailable'),true);
     authMessage('Cloud unavailable. Showing saved local data; changes will not be uploaded until sync is restored.',true);
   }
@@ -579,9 +583,7 @@ async function initSupabaseAuth(){
       sessionRestoreHandled=true;
       authMessage('Saved session found. Restoring workspace…',false);
       try{
-        const result=await withAuthTimeout(supabaseClient.from('workspaces').select('*'),'Workspace restore timed out. Please sign in manually.',8000);
-        if(result.error)throw result.error;
-        if(!authAttemptBusy&&!signedInUser)await showApp(session.user,result.data?.[0]?.name||'STOOGES WORKSPACE');
+        if(!authAttemptBusy&&!signedInUser)await showApp(session.user,'STOOGES WORKSPACE');
       }catch(restoreError){
         console.warn('Saved workspace restoration failed; manual login remains available.',restoreError);
         sessionRestoreHandled=false;
@@ -621,10 +623,7 @@ $('#loginForm')?.addEventListener('submit',async e=>{
   try{
     const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
     if(error)throw error;
-    const {data:workspaces,error:workspaceError}=await withAuthTimeout(supabaseClient.from('workspaces').select('*'),'Workspace lookup timed out. Please try again.',10000);
-    if(workspaceError)throw workspaceError;
-    if(!workspaces?.length)throw new Error('Login berjaya tetapi tiada workspace yang boleh diakses untuk akaun ini.');
-    await showApp(data.user,workspaces[0].name||'STOOGES WORKSPACE');
+    await showApp(data.user,'STOOGES WORKSPACE');
   }catch(err){authMessage(err.message||'Login failed.',true);}
   finally{authAttemptBusy=false;if(!signedInUser)setLoginAvailability(true);btn.textContent='LOGIN';}
 });
