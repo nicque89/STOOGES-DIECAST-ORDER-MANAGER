@@ -1,0 +1,24 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.9C PATCH
+
+COMPONENT 1 — DASHBOARD / TTFL MANAGEMENT
+- Reworked the Dashboard event area into an Active Event of the Day feature card with a dedicated date/status panel.
+- Added a separate Upcoming Gathering card beneath the active event, matching the supplied visual reference.
+- Added TTFL MANAGEMENT under Settings.
+- Added editable gathering name and fixed location.
+- Added Friday OPEN/CLOSED and Saturday OPEN/CLOSED weekly settings.
+- Added specific Friday/Saturday date overrides with OPEN/CLOSED status and REMOVE action.
+- Dashboard TTFL card now reads the saved TTFL settings and calculates the next open gathering date.
+- TTFL settings are included in the existing shared Supabase app_state payload; no SQL migration or database reset is required.
+
+PRESERVED
+- LATEST 5 PRE-ORDERS dashboard panel and its VIEW / VIEW ALL actions.
+- Quick Item Search, Partner Allocation and Item Listing shortcuts.
+- Existing Event Management, Gathering Management and Venue Management modules.
+- Existing Supabase configuration and existing data collections.
+
+PATCH CONTENTS
+- index.html
+- app.js
+- CHANGELOG_V3.0.9C.txt
+
+Upload index.html and app.js to the repository root, replacing the existing files. Do not upload the full source archive for this patch.
