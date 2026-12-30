@@ -1,0 +1,23 @@
+STOOGES DIECAST ORDER MANAGER V2.9.7 – FULL FIX
+
+Included:
+- Batch List search now has explicit SEARCH and CLEAR controls. Search runs on button tap or Enter; no live filtering while typing.
+- Batch Detail items are automatically sorted by sequence A–Z (natural sequence order); unlabelled items are placed last.
+- Supplier Submission and copied Supplier Submission use the same sequence order.
+- Batch Detail item rows are tappable to open Item Details; the separate EDIT button remains available.
+- Release Tracker marquee speed reduced from 38 seconds to 114 seconds per loop (approximately one-third speed).
+- JUST RELEASED date logic now uses the actual Supplier Invoice date for invoice-driven releases, rather than the current timestamp accidentally stamped by the generic release helper.
+- Manual JUST RELEASED entries are eligible only when their explicit manual release source and release date are present. Newly added items do not become JUST RELEASED merely because they were recently created.
+- Item Details Partner Allocation now displays NICK, SCUBY and NEL in separate, larger boxes.
+- Item Details release controls have improved spacing; MARK AS RELEASE is displayed on two lines.
+- App version and app.js cache key updated to V2.9.7.
+
+Data safety:
+- No database schema changes, SQL migration, or reset.
+- Existing item IDs, sequence labels, allocations, invoice records, and customer orders are not intentionally rewritten by these changes.
+- Release date calculation reads active Supplier Invoice dates for invoice-linked items; manual release dates continue to use the stored manual release timestamp.
+
+Validation:
+- JavaScript syntax check passed.
+- ZIP integrity check performed.
+- Live Supabase synchronization, actual iPhone/PWA rendering, and end-to-end PC/iPhone workflows were not testable in this environment.
