@@ -1,0 +1,19 @@
+STOOGES DIECAST ORDER MANAGER V2.9.8 – DASHBOARD INITIAL LOAD FIX
+
+Changes:
+- Startup now waits for the saved local workspace state to load before exposing the dashboard.
+- Supabase workspace membership and app_state snapshot are loaded before the first dashboard render.
+- Dashboard is no longer initially rendered from the empty seed state while IndexedDB/Supabase hydration is pending.
+- Local IndexedDB load now falls back to the existing localStorage backup when IndexedDB is unavailable, blocked, or errors.
+- If cloud loading fails, the app shows saved local data (when available) and reports a sync error instead of presenting the seed state as a successful empty dashboard.
+- App version and app.js cache query updated to V2.9.8.
+
+Data safety:
+- No database schema or SQL migration changes.
+- No reset or delete operations.
+- Startup does not call persist() until pullCloudState() has completed successfully. If cloud loading fails, cloudReady remains false, preventing local cached state from being uploaded over cloud data.
+
+Validation:
+- node --check app.js passed.
+- ZIP integrity checked.
+- Live Supabase, real iPhone/PWA startup, and PC/iPhone end-to-end behavior were not testable in this environment.

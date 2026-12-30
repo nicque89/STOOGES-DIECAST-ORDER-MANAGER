@@ -1,4 +1,4 @@
-/* STOOGES DIECAST ORDER MANAGER V2.9 — keep add-item form open for batch entry */
+/* STOOGES DIECAST ORDER MANAGER V2.9.8 — wait for persisted workspace state before showing dashboard */
 const styleFix=document.createElement('style');styleFix.textContent='.custom-autocomplete-wrap,.order-item-row .span-2{position:relative}.app-autocomplete{position:absolute;z-index:10050;left:0;right:0;top:100%;max-height:220px;overflow:auto;background:#111c2d;border:1px solid #c5a34a;border-radius:10px;box-shadow:0 12px 30px #0008}.app-autocomplete-option{display:flex;width:100%;gap:8px;flex-direction:column;text-align:left;padding:10px 12px;background:transparent;color:#f5f5f5;border:0;border-bottom:1px solid #34435c}.app-autocomplete-option:active,.app-autocomplete-option:hover{background:#26364f}.release-marquee{display:block!important;position:relative;overflow:hidden!important;width:100%!important;max-width:100%!important;min-width:0!important}.release-marquee-track{display:flex!important;flex-flow:row nowrap!important;align-items:stretch!important;gap:10px!important;width:max-content!important;max-width:none!important;animation:releaseScroll 114s linear infinite!important;will-change:transform}.release-marquee-track>.release-tile{box-sizing:border-box!important;display:flex!important;flex:0 0 var(--release-card-width,220px)!important;width:var(--release-card-width,220px)!important;min-width:var(--release-card-width,220px)!important;max-width:var(--release-card-width,220px)!important;overflow:hidden!important}.release-marquee-track .release-tile img{display:block;width:100%;aspect-ratio:1/1;object-fit:contain;flex:0 0 auto}.release-marquee-track .release-tile b,.release-marquee-track .release-tile strong,.release-marquee-track .release-tile small{display:block;max-width:100%;overflow-wrap:anywhere;white-space:normal}.release-marquee:hover .release-marquee-track{animation-play-state:paused}@keyframes releaseScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}.allocation-nav{margin-top:14px}.batch-item-row[data-open-item]{cursor:pointer}.batch-item-row[data-open-item]:focus-visible{outline:2px solid #d9b65d;outline-offset:3px}.quick-allocation{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:14px!important}.quick-allocation>b{grid-column:1/-1}.quick-allocation span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-width:0;padding:14px 6px;border:1px solid var(--line,#34435c);border-radius:12px;background:rgba(120,140,170,.08);font-size:13px;font-weight:800;text-align:center}.quick-allocation span::first-line{font-weight:800}.quick-allocation span{font-size:15px}.quick-allocation span strong{font-size:25px}.quick-release-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;margin-top:12px}.quick-release-actions button{min-width:0;min-height:58px;white-space:normal!important;line-height:1.2!important;padding:10px 12px!important;text-align:center}.quick-release-actions #quickMarkRelease{max-width:100%}.quick-release-actions #quickMarkRelease::first-line{line-height:1.2}.quick-release-actions label,.quick-release-actions input{grid-column:1/-1}.quick-release-actions label{margin-top:4px}.quick-release-actions input{width:100%;box-sizing:border-box}.quick-release-panel{margin-top:18px!important;padding-top:16px!important}.quick-item-detail>#quickGoBatch{margin-top:18px!important}.batch-search-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:stretch}.batch-search-controls input{min-width:0}.batch-search-controls button{white-space:nowrap}.batch-list-card [data-view]{min-height:44px}.allocation-nav button,#returnBatchList{background:#a81724!important;color:#ffe45c!important;font-weight:800!important}';document.head.append(styleFix);
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const menus={OVERVIEW:['DASHBOARD','ACTION REQUIRED','COMING SOON RELEASE','OVERDUE RELEASE','RECENT ACTIVITY'],'PREORDER BATCH':['BATCH LIST','ACTIVE BATCHES','CREATE NEW BATCH','ITEM LISTING','BATCH SUMMARY','PARTNER ALLOCATION'],'PARTNER ALLOCATION':['PARTNER ALLOCATION','SUPPLIER SUBMISSION','ORDER SUMMARY'],'MASTER INVOICE':['SUPPLIER INVOICES','OUTSTANDING INVOICES','PARTNER INVOICES','PAYMENT RECORDS'],'RECONCILIATION':['ORDER VS INVOICE','INVOICE VS RECEIVING','HISTORY'],'SHIPMENT & RECEIVING':['SHIPMENT & TRACKING','RECEIVING CHECKLIST'],'ORDER HISTORY':['ORDER SEARCH','ORDER DETAILS'],'REPORTS':['PERFORMANCE OVERVIEW','PARTNER PERFORMANCE','BATCH & SUPPLIER REPORT','FINANCIAL SUMMARY'],'SETTINGS':['SUPPLIER MANAGEMENT','BRAND MANAGEMENT','ITEM MANAGEMENT','GENERAL SETTINGS'],'PERSONAL WORKSPACE':['CUSTOMER DATABASE','CUSTOMER ORDERS','CUSTOMER ORDER SEARCH','INVOICE GENERATOR','PAYMENT TRACKER','PERSONAL SALES REPORT']};
@@ -14,7 +14,7 @@ function persist(){
   if(window.indexedDB){const req=indexedDB.open('StoogesOrderManagerV108',1);req.onupgradeneeded=()=>req.result.createObjectStore('state');req.onsuccess=()=>{const tx=req.result.transaction('state','readwrite');tx.objectStore('state').put(db,'main');tx.oncomplete=()=>req.result.close()}}
   if(cloudReady && supabaseClient && workspaceId && partnerCode){clearTimeout(cloudTimer);setCloudStatus('SAVING…');cloudTimer=setTimeout(()=>syncCloud(),500);}
 }
-function load(){return new Promise(resolve=>{try{const r=indexedDB.open('StoogesOrderManagerV108',1);r.onupgradeneeded=()=>r.result.createObjectStore('state');r.onsuccess=()=>{const q=r.result.transaction('state').objectStore('state').get('main');q.onsuccess=()=>{if(q.result)db=q.result;else {const old=localStorage.getItem('stooges-v108-backup');if(old)try{db=JSON.parse(old)}catch(e){}}r.result.close();resolve()};q.onerror=()=>resolve()};r.onerror=()=>resolve()}catch(e){resolve()}})}
+function load(){return new Promise(resolve=>{let settled=false;const done=()=>{if(!settled){settled=true;resolve()}};const useLocalBackup=()=>{try{const old=localStorage.getItem('stooges-v108-backup');if(old){const parsed=JSON.parse(old);if(parsed&&typeof parsed==='object')db={...structuredClone(seed),...parsed}}}catch(e){console.warn('Local backup could not be read',e)}};try{if(!window.indexedDB){useLocalBackup();done();return}const r=indexedDB.open('StoogesOrderManagerV108',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('state'))r.result.createObjectStore('state')};r.onsuccess=()=>{try{const q=r.result.transaction('state').objectStore('state').get('main');q.onsuccess=()=>{if(q.result&&typeof q.result==='object')db={...structuredClone(seed),...q.result};else useLocalBackup();r.result.close();done()};q.onerror=()=>{useLocalBackup();r.result.close();done()}}catch(e){useLocalBackup();try{r.result.close()}catch(_){}done()}};r.onerror=()=>{useLocalBackup();done()};r.onblocked=()=>{useLocalBackup();done()}}catch(e){useLocalBackup();done()}})}
 function setCloudStatus(t,isError=false){const el=$('#cloudStatus');if(el){el.textContent=t;el.classList.toggle('cloud-error',!!isError)}}
 function pickKeys(keys){const o={};keys.forEach(k=>o[k]=db[k]);return o}
 async function syncCloud(){
@@ -393,14 +393,34 @@ async function hydrateProductImages(){
 
 async function showApp(user,workspaceLabel){
   signedInUser=user;
-  $('#authGate').hidden=true;
-  $('.app-shell').hidden=false;
+  const shell=$('.app-shell'),gate=$('#authGate');
+  if(shell)shell.hidden=true;
+  if(gate){gate.hidden=false;authMessage('Loading your saved workspace data…');}
   $('#accountEmail').textContent=user.email||'SIGNED IN';
   if($('#workspaceStatus'))$('#workspaceStatus').textContent=workspaceLabel||'STOOGES WORKSPACE';
-  applyTheme();renderHome();setCloudStatus('CONNECTING…');
+  cloudReady=false;setCloudStatus('LOADING DATA…');
+  // Read the local cache before exposing the dashboard; never render seed zeros as real data.
   await load();
-  try{await establishWorkspace(user);await pullCloudState();await hydrateProductImages();applyTheme();renderHome();render();}
-  catch(e){cloudReady=false;setCloudStatus('SETUP REQUIRED · '+(e.message||'Cloud unavailable'),true);console.error(e);alert('Cloud sync belum aktif. Jalankan fail SQL V1.0.8 terlebih dahulu.\n\n'+(e.message||''));}
+  try{
+    await establishWorkspace(user);
+    await pullCloudState();
+    await hydrateProductImages();
+    applyTheme();
+    renderHome();
+    render();
+    if(gate)gate.hidden=true;
+    if(shell)shell.hidden=false;
+    setCloudStatus('CLOUD SYNCED');
+  }catch(e){
+    cloudReady=false;
+    console.error('Workspace startup/cloud hydration failed',e);
+    // Keep locally cached records visible if cloud is temporarily unavailable.
+    applyTheme();renderHome();render();
+    if(gate)gate.hidden=true;
+    if(shell)shell.hidden=false;
+    setCloudStatus('SYNC ERROR · '+(e.message||'Cloud unavailable'),true);
+    authMessage('Cloud unavailable. Showing saved local data; changes will not be uploaded until sync is restored.',true);
+  }
 }
 async function initSupabaseAuth(){
   if(!window.supabase?.createClient){authMessage('Supabase library could not load. Check internet connection and refresh.',true);return;}
