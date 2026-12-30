@@ -11,6 +11,46 @@ styleFix.textContent += `
 `;
 document.head.append(styleFix);
 styleFix.textContent += '\n/* V3.0.9B dashboard shortcut typography: remove OPEN CTA and emphasize titles */\n.dashboard-shortcuts .stat-card{justify-content:flex-start!important;align-items:flex-start!important;padding:28px 26px!important;gap:12px!important}\n.dashboard-shortcuts .stat-card .stat-icon{font-size:30px!important;line-height:1.1!important;margin-bottom:8px!important}\n.dashboard-shortcuts .stat-card .stat-label{font-size:clamp(20px,2.2vw,27px)!important;font-weight:950!important;letter-spacing:.11em!important;line-height:1.2!important;color:#d8e1ef!important}\n.dashboard-shortcuts .stat-card small{font-size:clamp(13px,1.5vw,17px)!important;font-weight:500!important;line-height:1.35!important;color:#aab7ca!important}\n';
+
+/* V3.0.9E: compact mobile dashboard layout, based on NP Sales Tracker density reference */
+styleFix.textContent += `
+@media(max-width:650px){
+ .event-day-stack{gap:9px!important;padding:0!important}
+ .event-day-card{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(92px,29%)!important;align-items:center!important;gap:9px!important;min-height:0!important;padding:12px!important;border-width:2px!important;border-radius:18px!important}
+ .event-day-copy{gap:5px!important;min-width:0!important}
+ .event-day-copy .eyebrow{font-size:10px!important;letter-spacing:.09em!important;line-height:1.15!important}
+ .event-day-copy strong{font-size:clamp(14px,4.1vw,19px)!important;line-height:1.12!important;overflow-wrap:anywhere!important}
+ .event-day-copy span:not(.eyebrow){font-size:10px!important;line-height:1.2!important}
+ .event-day-copy b{font-size:11px!important;line-height:1.15!important}
+ .event-day-status{box-sizing:border-box!important;min-height:0!important;height:auto!important;align-self:stretch!important;border-width:3px!important;border-radius:17px!important;padding:8px 5px!important;gap:7px!important}
+ .event-day-status strong{font-size:clamp(10px,3vw,13px)!important;line-height:1.15!important}
+ .event-day-status b{font-size:clamp(9px,2.7vw,12px)!important;line-height:1.15!important;padding:6px 7px!important;white-space:normal!important}
+ .gathering-feature-card{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto auto!important;align-items:center!important;justify-content:stretch!important;text-align:left!important;gap:5px 8px!important;min-height:0!important;padding:11px 12px!important;border-width:2px!important;border-radius:16px!important}
+ .gathering-feature-card .eyebrow{grid-column:1/-1!important;font-size:10px!important;letter-spacing:.1em!important;line-height:1.15!important}
+ .gathering-feature-card strong{grid-column:1/-1!important;font-size:clamp(14px,4vw,18px)!important;line-height:1.15!important}
+ .gathering-feature-card span:not(.eyebrow){grid-column:1/-1!important;font-size:10px!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+ .gathering-feature-card>b{grid-column:1/-1!important;font-size:10px!important;line-height:1.2!important;margin:0!important}
+ .dashboard-shortcuts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin-top:9px!important}
+ .dashboard-shortcuts .stat-card{box-sizing:border-box!important;min-height:102px!important;height:auto!important;padding:10px 11px!important;gap:4px!important;border-radius:13px!important;justify-content:flex-start!important}
+ .dashboard-shortcuts .stat-card .stat-icon{font-size:17px!important;line-height:1!important;margin:0 0 3px!important}
+ .dashboard-shortcuts .stat-card .stat-label{font-size:clamp(11px,3.2vw,14px)!important;line-height:1.15!important;letter-spacing:.06em!important;overflow-wrap:anywhere!important}
+ .dashboard-shortcuts .stat-card small{font-size:9px!important;line-height:1.2!important}
+ .upcoming-release-panel,.latest-preorders-panel{margin-top:9px!important;padding:10px!important;border-radius:13px!important}
+ .upcoming-release-panel .panel-head,.latest-preorders-panel .panel-head{gap:6px!important;margin-bottom:6px!important}
+ .upcoming-release-panel .panel-head h3,.latest-preorders-panel .panel-head h3{font-size:12px!important;line-height:1.2!important}
+ .upcoming-release-panel .text-btn,.latest-preorders-panel .text-btn{font-size:9px!important;padding:5px!important}
+ .release-marquee{padding:5px 0!important}
+ .release-marquee-group .release-tile{flex-basis:112px!important;width:112px!important;min-width:112px!important;max-width:112px!important;padding:6px!important}
+ .latest-preorders-panel .home-batch-row{gap:6px!important;padding:8px 0!important}
+}
+@media(max-width:380px){
+ .event-day-card{grid-template-columns:minmax(0,1fr) 86px!important;padding:10px!important}
+ .event-day-copy strong{font-size:14px!important}
+ .event-day-status{padding:6px 3px!important}
+ .dashboard-shortcuts .stat-card{min-height:94px!important;padding:9px!important}
+}
+`;
+
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const menus={OVERVIEW:['DASHBOARD','ACTION REQUIRED','COMING SOON RELEASE','OVERDUE RELEASE','RECENT ACTIVITY'],'PREORDER BATCH':['BATCH LIST','ACTIVE BATCHES','CREATE NEW BATCH','ITEM LISTING','BATCH SUMMARY','PARTNER ALLOCATION'],'PARTNER ALLOCATION':['PARTNER ALLOCATION','SUPPLIER SUBMISSION','ORDER SUMMARY'],'MASTER INVOICE':['SUPPLIER INVOICES','OUTSTANDING INVOICES','PARTNER INVOICES','PAYMENT RECORDS'],'RECONCILIATION':['ORDER VS INVOICE','INVOICE VS RECEIVING','HISTORY'],'SHIPMENT & RECEIVING':['SHIPMENT & TRACKING','RECEIVING CHECKLIST'],'ORDER HISTORY':['ORDER SEARCH','ORDER DETAILS'],'REPORTS':['PERFORMANCE OVERVIEW','PARTNER PERFORMANCE','BATCH & SUPPLIER REPORT','FINANCIAL SUMMARY'],'SETTINGS':['SUPPLIER MANAGEMENT','BRAND MANAGEMENT','ITEM MANAGEMENT','GENERAL SETTINGS','EVENT MANAGEMENT','VENUE MANAGEMENT','TTFL MANAGEMENT'],'PERSONAL WORKSPACE':['CUSTOMER DATABASE','CUSTOMER ORDERS','CUSTOMER ORDER SEARCH','INVOICE GENERATOR','PAYMENT TRACKER','PERSONAL SALES REPORT']};
 const seed={suppliers:[],brands:[],batches:[],items:[],allocations:[],supplierInvoices:[],partnerInvoices:[],shipments:[],receivings:[],customers:[],customerOrders:[],events:[],gatherings:[],venues:[],ttflSettings:{name:'TTFL 88',location:'FOOK LIM CAFE, 88 MARKETPLACE, KEPAYAN',fridayOpen:true,saturdayOpen:true,dateOverrides:[]},activity:[],theme:'dark'};

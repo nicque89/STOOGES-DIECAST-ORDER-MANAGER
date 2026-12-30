@@ -1,0 +1,9 @@
+STOOGES DIECAST ORDER MANAGER - V3.0.9E PATCH
+
+Dashboard mobile compact rework.
+- Active Event card uses a compact side-by-side event/status layout on mobile.
+- Upcoming Gathering card reduced padding, typography and height.
+- Partner Allocation and Item Listing shortcuts remain two columns with reduced card height, icon size and spacing.
+- Upcoming Release and Latest 5 Pre-Orders panels tightened for mobile.
+
+Only app.js contains functional/style changes. No database schema, SQL or Supabase configuration changes.
