@@ -1,0 +1,9 @@
+STOOGES DIECAST ORDER MANAGER — V3.0.9B PATCH
+
+UI wording and typography fix for Dashboard shortcuts.
+- Removed the OPEN wording from PARTNER ALLOCATION and ITEM LISTING cards.
+- Increased both shortcut titles and applied extra-bold typography.
+- Kept supporting descriptions smaller and secondary.
+- No database, Supabase, authentication, or business-logic changes.
+
+Upload index.html and app.js to the repository root, replacing the existing files.
